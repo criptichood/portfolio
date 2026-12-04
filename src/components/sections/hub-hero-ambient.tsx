@@ -18,19 +18,39 @@ interface RibbonConfig {
   frequency: number;
   yOffsetRatio: number;
   lineWidth: number;
+  opacityScale: number;
 }
 
-const TOTAL_RIBBONS = 7;
+// Distributed into three zones:
+// - Upper band (below header, above headline): 0.16, 0.22, 0.28
+// - Quiet center band (behind text, very subtle): 0.46, 0.57
+// - Lower band (below CTAs, above scroll cue): 0.72, 0.79, 0.85
+const RIBBON_SPECS: readonly {
+  yOffsetRatio: number;
+  amplitude: number;
+  opacityScale: number;
+  lineWidth: number;
+}[] = [
+  { yOffsetRatio: 0.16, amplitude: 20, opacityScale: 1.0, lineWidth: 1.35 },
+  { yOffsetRatio: 0.22, amplitude: 26, opacityScale: 1.15, lineWidth: 1.5 },
+  { yOffsetRatio: 0.28, amplitude: 22, opacityScale: 0.9, lineWidth: 1.2 },
+  { yOffsetRatio: 0.46, amplitude: 24, opacityScale: 0.34, lineWidth: 1.0 },
+  { yOffsetRatio: 0.57, amplitude: 24, opacityScale: 0.32, lineWidth: 1.0 },
+  { yOffsetRatio: 0.72, amplitude: 24, opacityScale: 0.95, lineWidth: 1.25 },
+  { yOffsetRatio: 0.79, amplitude: 28, opacityScale: 1.15, lineWidth: 1.5 },
+  { yOffsetRatio: 0.85, amplitude: 20, opacityScale: 0.95, lineWidth: 1.3 },
+];
 
 const createRibbons = (): RibbonConfig[] =>
-  Array.from({ length: TOTAL_RIBBONS }, (_, index) => ({
+  RIBBON_SPECS.map((spec, index) => ({
     index,
-    phase: index * 0.55,
-    speed: 0.45 + index * 0.06,
-    amplitude: 28 + (index % 3) * 14,
-    frequency: 0.0024 + index * 0.00028,
-    yOffsetRatio: 0.48 + (index - (TOTAL_RIBBONS - 1) / 2) * 0.055,
-    lineWidth: index === 2 || index === 4 ? 1.5 : 1.1,
+    phase: index * 0.65,
+    speed: 0.42 + (index % 4) * 0.08,
+    amplitude: spec.amplitude,
+    frequency: 0.0022 + (index % 3) * 0.00035,
+    yOffsetRatio: spec.yOffsetRatio,
+    lineWidth: spec.lineWidth,
+    opacityScale: spec.opacityScale,
   }));
 
 export const HubHeroAmbient = () => {
@@ -189,24 +209,32 @@ export const HubHeroAmbient = () => {
       const sliceWidth = width / (steps - 1);
       const influenceRadius = Math.min(340, width * 0.34);
 
+      // Restrain top/bottom bounds so waves stay clear of the sticky header and bottom edge
+      const headerSafeTop = Math.max(84, height * 0.11);
+      const bottomSafeMax = height - Math.max(48, height * 0.07);
+
       // Draw fluid water ribbons
       for (const ribbon of ribbons) {
         ctx.beginPath();
-        const baseY = height * ribbon.yOffsetRatio;
+        const baseY = Math.max(
+          headerSafeTop + 12,
+          Math.min(bottomSafeMax - 12, height * ribbon.yOffsetRatio)
+        );
+        const scaledAmp = width < 640 ? ribbon.amplitude * 0.72 : ribbon.amplitude;
 
         for (let i = 0; i < steps; i++) {
           const x = i * sliceWidth;
 
           const primaryWave =
             Math.sin(x * ribbon.frequency + time * ribbon.speed + ribbon.phase) *
-            ribbon.amplitude;
+            scaledAmp;
           const secondaryWave =
             Math.cos(
               x * (ribbon.frequency * 1.65) -
                 time * (ribbon.speed * 0.65) +
                 ribbon.index
             ) *
-            (ribbon.amplitude * 0.42);
+            (scaledAmp * 0.42);
 
           let y = baseY + primaryWave + secondaryWave;
 
@@ -219,8 +247,11 @@ export const HubHeroAmbient = () => {
             if (dist < influenceRadius) {
               const falloff = Math.pow(1 - dist / influenceRadius, 2);
               const pushDirection = dy >= 0 ? 1 : -1;
-              const speedBoost = Math.min(1.6, 0.7 + Math.hypot(pointer.vx, pointer.vy) * 0.06);
-              y += pushDirection * falloff * 38 * speedBoost;
+              const speedBoost = Math.min(
+                1.5,
+                0.65 + Math.hypot(pointer.vx, pointer.vy) * 0.05
+              );
+              y += pushDirection * falloff * 32 * speedBoost;
             }
           }
 
@@ -229,10 +260,13 @@ export const HubHeroAmbient = () => {
             const distToRipple = Math.hypot(x - ripple.x, y - ripple.y);
             const band = Math.abs(distToRipple - ripple.radius);
             if (band < 28) {
-              const wavePull = (1 - band / 28) * ripple.alpha * 22;
+              const wavePull = (1 - band / 28) * ripple.alpha * 20;
               y += Math.sin((distToRipple - ripple.radius) * 0.16) * wavePull;
             }
           }
+
+          // Keep every point cleanly below the header and above the bottom edge
+          y = Math.max(headerSafeTop, Math.min(bottomSafeMax, y));
 
           if (i === 0) {
             ctx.moveTo(x, y);
@@ -241,17 +275,18 @@ export const HubHeroAmbient = () => {
           }
         }
 
-        const hue = 228 + ribbon.index * 4;
-        const lightness = isDark ? 66 : 46;
-        const baseAlpha = isDark
-          ? 0.1 + (ribbon.index % 3) * 0.055
-          : 0.09 + (ribbon.index % 3) * 0.045;
+        const hue = 228 + (ribbon.index % 4) * 5;
+        const lightness = isDark ? 66 : 48;
+        const baseAlpha = (isDark ? 0.19 : 0.16) * ribbon.opacityScale;
 
         const gradient = ctx.createLinearGradient(0, baseY, width, baseY);
         gradient.addColorStop(0, `hsla(${hue}, 62%, ${lightness}%, 0)`);
-        gradient.addColorStop(0.18, `hsla(${hue}, 62%, ${lightness}%, ${baseAlpha})`);
-        gradient.addColorStop(0.55, `hsla(${hue + 6}, 68%, ${lightness}%, ${baseAlpha * 1.35})`);
-        gradient.addColorStop(0.85, `hsla(${hue}, 62%, ${lightness}%, ${baseAlpha})`);
+        gradient.addColorStop(0.14, `hsla(${hue}, 62%, ${lightness}%, ${baseAlpha})`);
+        gradient.addColorStop(
+          0.52,
+          `hsla(${hue + 6}, 68%, ${lightness}%, ${baseAlpha * 1.25})`
+        );
+        gradient.addColorStop(0.86, `hsla(${hue}, 62%, ${lightness}%, ${baseAlpha})`);
         gradient.addColorStop(1, `hsla(${hue}, 62%, ${lightness}%, 0)`);
 
         ctx.strokeStyle = gradient;
