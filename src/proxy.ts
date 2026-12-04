@@ -22,12 +22,12 @@ function getLocale(request: NextRequest): string {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const pathnameHasLocale = locales.some(
+  const matchedLocale = locales.find(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)
   );
 
   // Redirect to the negotiated locale when the path has no locale segment
-  if (!pathnameHasLocale) {
+  if (!matchedLocale) {
     const locale = getLocale(request);
     return NextResponse.redirect(
       new URL(`/${locale}${pathname.startsWith('/') ? '' : '/'}${pathname}`, request.url)
@@ -35,9 +35,8 @@ export function proxy(request: NextRequest) {
   }
 
   // Expose the URL-derived locale to the root layout so <html lang>/dir match the path
-  const locale = pathname.split('/')[1];
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-locale', locale);
+  requestHeaders.set('x-locale', matchedLocale);
 
   return NextResponse.next({
     request: {

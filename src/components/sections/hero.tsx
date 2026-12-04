@@ -131,13 +131,13 @@ export function Hero({ dictionary, lang }: { dictionary: Dictionary["hero"]; lan
             {/* CTAs */}
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center gap-4 mb-12">
               <Link
-                href={`/${lang}#work`}
+                href={`/${lang}/portfolio#work`}
                 className="w-full sm:w-auto text-center font-caption text-caption bg-primary-container text-on-primary-container px-8 py-3 rounded hover:bg-[#2E4594] transition-all duration-300 hover:scale-[1.02]"
               >
                 {dictionary.cta1}
               </Link>
               <Link
-                href={`/${lang}#contact`}
+                href={`/${lang}/portfolio#contact`}
                 className="w-full sm:w-auto text-center font-caption text-caption border border-outline-variant text-on-background px-8 py-3 rounded hover:bg-surface-variant transition-all duration-300 hover:scale-[1.02]"
               >
                 {dictionary.cta2}

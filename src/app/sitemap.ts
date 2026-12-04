@@ -7,10 +7,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const homePages = LOCALES.map((lang) => ({
     url: localeUrl(lang),
     lastModified,
-    changeFrequency: "monthly" as const,
+    changeFrequency: "weekly" as const,
     priority: lang === "en" ? 1 : 0.8,
     alternates: {
       languages: Object.fromEntries(LOCALES.map((locale) => [locale, localeUrl(locale)])),
+    },
+  }));
+
+  const portfolioPages = LOCALES.map((lang) => ({
+    url: localeUrl(lang, "/portfolio"),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: lang === "en" ? 0.9 : 0.7,
+    alternates: {
+      languages: Object.fromEntries(
+        LOCALES.map((locale) => [locale, localeUrl(locale, "/portfolio")])
+      ),
     },
   }));
 
@@ -21,5 +33,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...homePages, ...caseStudies];
+  return [...homePages, ...portfolioPages, ...caseStudies];
 }
