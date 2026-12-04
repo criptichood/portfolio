@@ -14,7 +14,7 @@ import { SocialRail } from '@/components/common/social-rail';
 import { ChatbotWidget } from '@/components/chatbot/chatbot-widget';
 import { baseFontVariables, localeFontVariables } from '@/lib/fonts';
 import { CONTACT_EMAIL, GITHUB_URL, TELEGRAM_URL } from '@/lib/data';
-import { DEFAULT_LOCALE, LOCALES, OG_IMAGE, SEO_KEYWORDS, SITE_URL, localeUrl } from '@/lib/site';
+import { BRAND_NAME, DEFAULT_LOCALE, LOCALES, OG_IMAGE, SEO_KEYWORDS, SITE_URL, localeUrl } from '@/lib/site';
 
 // This function is now part of the root layout to avoid duplication
 async function getLocale(): Promise<string> {
@@ -53,22 +53,22 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: {
       default: dictionary.metadata.title,
-      template: "%s | Emmanuel Galadima",
+      template: `%s | ${BRAND_NAME}`,
     },
     description: dictionary.metadata.description,
-    applicationName: "Emmanuel Galadima",
-    authors: [{ name: "Emmanuel Galadima", url: SITE_URL }],
-    creator: "Emmanuel Galadima",
-    publisher: "Emmanuel Galadima",
+    applicationName: BRAND_NAME,
+    authors: [{ name: BRAND_NAME, url: SITE_URL }],
+    creator: BRAND_NAME,
+    publisher: BRAND_NAME,
     keywords: SEO_KEYWORDS,
-    category: "portfolio",
+    category: "technology",
     alternates: {
       canonical,
       languages: languageAlternates,
     },
     openGraph: {
       type: "website",
-      siteName: "Emmanuel Galadima",
+      siteName: BRAND_NAME,
       locale: lang,
       alternateLocale: LOCALES.filter((locale) => locale !== lang),
       url: canonical,
@@ -99,6 +99,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
     { media: "(prefers-color-scheme: dark)", color: "#131516" },
@@ -131,9 +134,9 @@ export default async function RootLayout(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": "Emmanuel Galadima",
+              "name": BRAND_NAME,
               "jobTitle": "AI Full-Stack Software Engineer",
-              "description": "I design and build software that combines full-stack engineering, AI, and security-minded architecture.",
+              "description": "Build AI tools that do the work.",
               "url": SITE_URL,
               "image": OG_IMAGE.url,
               "email": CONTACT_EMAIL,

@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
+import { HubHeroAmbient } from "@/components/sections/hub-hero-ambient";
+
+interface HubHeroProps {
+  lang: string;
+}
+
+export const HubHero = ({ lang }: HubHeroProps) => {
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen min-h-[100svh] flex flex-col justify-between border-b border-outline-variant/60 pt-[calc(6rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] md:pt-28 md:pb-10 overflow-hidden"
+    >
+      <HubHeroAmbient />
+
+      <div className="container mx-auto max-w-6xl px-4 md:px-6 flex-1 flex flex-col justify-center py-8 sm:py-10 md:py-16">
+        <div className="max-w-3xl space-y-5 sm:space-y-6">
+          <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tracking-tight text-balance">
+            Build AI tools that do the work.
+          </h1>
+          <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-on-surface-variant max-w-[52ch]">
+            Focused apps and practical guides built to move real work forward.
+            Open one and get something done.
+          </p>
+
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
+            <a
+              href="#explore"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary-container px-6 py-3 text-sm font-medium text-on-primary-container transition-colors hover:bg-primary hover:text-on-primary"
+            >
+              Explore
+              <ArrowDown className="h-4 w-4" />
+            </a>
+            <Link
+              href={`/${lang}/portfolio`}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-outline-variant bg-surface-container-low/80 backdrop-blur-sm px-5 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              View Portfolio
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="container mx-auto max-w-6xl px-4 md:px-6 pt-4">
+        <a
+          href="#explore"
+          className="inline-flex min-h-[44px] items-center gap-2 font-label-mono text-xs uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors"
+        >
+          <span>Scroll to explore</span>
+          <ChevronDown className="h-4 w-4 animate-gentle-nudge" />
+        </a>
+      </div>
+    </section>
+  );
+};

@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Code, Menu, Globe, Mail } from "lucide-react";
-import { NAV_LINKS, GithubIcon } from "@/lib/data";
+import { Menu, Globe, Mail } from "lucide-react";
+import { BrandMark } from "@/components/common/brand-mark";
+import { GithubIcon } from "@/lib/data";
+import { BRAND_NAME } from "@/lib/site";
 import type { Dictionary } from "@/types/dictionary";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -18,18 +20,22 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const locales = [
-  { code: 'en', name: 'English' },
-  { code: 'ha', name: 'Hausa' },
-  { code: 'fr', name: 'Français' },
-  { code: 'zh', name: '中文' },
-  { code: 'es', name: 'Español' },
-  { code: 'ar', name: 'العربية' },
+  { code: "en", name: "English" },
+  { code: "ha", name: "Hausa" },
+  { code: "fr", name: "Français" },
+  { code: "zh", name: "中文" },
+  { code: "es", name: "Español" },
+  { code: "ar", name: "العربية" },
 ];
 
-export function Header({ lang, dictionary }: { lang: string; dictionary: Dictionary["nav"] }) {
+interface HeaderProps {
+  lang: string;
+  dictionary: Dictionary["nav"];
+}
+
+export const Header = ({ lang, dictionary }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("home");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -40,72 +46,75 @@ export function Header({ lang, dictionary }: { lang: string; dictionary: Diction
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const ids = ["home", "about", "capabilities", "work", "github", "contact"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+  const navItems = [
+    {
+      href: `/${lang}`,
+      label: dictionary.home,
+      isActive: pathname === `/${lang}`,
+    },
+    {
+      href: `/${lang}#explore`,
+      label: "Explore",
+      isActive: false,
+    },
+    {
+      href: `/${lang}/portfolio`,
+      label: "Portfolio",
+      isActive:
+        pathname?.startsWith(`/${lang}/portfolio`) ||
+        pathname?.startsWith(`/${lang}/work`) ||
+        false,
+    },
+  ];
 
-  const navLinks = NAV_LINKS(dictionary);
-
-  function getRedirectedPath(locale: string) {
-    if (!pathname) return '/';
-    const segments = pathname.split('/');
-    segments[1] = locale;
-    return segments.join('/');
-  }
+  const getRedirectedPath = (locale: string) => {
+    if (!pathname) return `/${locale}`;
+    const segments = pathname.split("/");
+    const hasLocale = locales.some((item) => item.code === segments[1]);
+    if (hasLocale) {
+      segments[1] = locale;
+      return segments.join("/");
+    }
+    return `/${locale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
+  };
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300",
         isScrolled
           ? "bg-background/80 backdrop-blur-lg border-b"
           : "bg-transparent"
       )}
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href={`/${lang}`} className="flex items-center gap-2 font-bold text-lg font-headline">
-          <Code className="h-6 w-6 text-primary" />
-          CripticHood
+        <Link
+          href={`/${lang}`}
+          className="flex items-center gap-2.5 font-bold text-lg font-headline"
+        >
+          <BrandMark className="h-7 w-7" />
+          {BRAND_NAME}
         </Link>
         <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
-          {navLinks.map((link) => {
-            const id = link.href.replace("#", "");
-            const isActive = activeSection === id;
-            return (
-              <Link
-                key={link.href}
-                href={`/${lang}${link.href}`}
-                className={cn(
-                  "relative rounded-full px-3.5 py-2 transition-colors",
-                  isActive
-                    ? "text-primary bg-primary/10"
-                    : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
-                )}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          {navItems.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "relative rounded-full px-3.5 py-2 transition-colors",
+                link.isActive
+                  ? "text-primary bg-primary/10"
+                  : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href={`/${lang}#contact`}
+            href={`/${lang}/portfolio#contact`}
             aria-label={dictionary.getInTouch}
             title={dictionary.getInTouch}
             className="hidden md:inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-accent/10 hover:text-primary transition-colors"
@@ -133,7 +142,9 @@ export function Header({ lang, dictionary }: { lang: string; dictionary: Diction
             <DropdownMenuContent align="end">
               {locales.map((locale) => (
                 <DropdownMenuItem key={locale.code} asChild>
-                  <Link href={getRedirectedPath(locale.code)}>{locale.name}</Link>
+                  <Link href={getRedirectedPath(locale.code)}>
+                    {locale.name}
+                  </Link>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -148,33 +159,33 @@ export function Header({ lang, dictionary }: { lang: string; dictionary: Diction
               </SheetTrigger>
               <SheetContent side="left">
                 <div className="flex flex-col p-6">
-                  <Link href={`/${lang}`} className="flex items-center gap-2 font-bold text-lg font-headline mb-8" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Code className="h-6 w-6 text-primary" />
-                    CripticHood
+                  <Link
+                    href={`/${lang}`}
+                    className="flex items-center gap-2.5 font-bold text-lg font-headline mb-8"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <BrandMark className="h-7 w-7" />
+                    {BRAND_NAME}
                   </Link>
                   <nav className="flex flex-col gap-2 text-lg">
-                    {navLinks.map((link) => {
-                      const id = link.href.replace("#", "");
-                      const isActive = activeSection === id;
-                      return (
-                        <Link
-                          key={link.href}
-                          href={`/${lang}${link.href}`}
-                          className={cn(
-                            "rounded-lg px-3 py-2.5 transition-colors",
-                            isActive
-                              ? "text-primary bg-primary/10"
-                              : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
-                          )}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
-                      );
-                    })}
+                    {navItems.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className={cn(
+                          "rounded-lg px-3 py-2.5 transition-colors",
+                          link.isActive
+                            ? "text-primary bg-primary/10"
+                            : "text-on-surface-variant hover:text-primary hover:bg-primary/5"
+                        )}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
                   </nav>
                   <Link
-                    href={`/${lang}#contact`}
+                    href={`/${lang}/portfolio#contact`}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="mt-8 flex items-center gap-2 rounded-lg border border-outline-variant px-3 py-2.5 text-sm font-medium text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-colors"
                   >
@@ -189,4 +200,4 @@ export function Header({ lang, dictionary }: { lang: string; dictionary: Diction
       </div>
     </header>
   );
-}
+};

@@ -589,3 +589,35 @@ html[dir="rtl"] .font-label-mono {
     transition: none !important;
   }
 }
+
+.hub-dot-stage {
+  background-image: radial-gradient(hsl(var(--outline-variant) / 0.65) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes gentle-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-gentle-nudge {
+  animation: gentle-nudge 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-nudge {
+    animation: none !important;
+  }
+}
+
+.watermark-wordmark {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px hsl(var(--outline-variant));
+  paint-order: stroke fill;
+}
