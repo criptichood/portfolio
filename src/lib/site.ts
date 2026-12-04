@@ -7,10 +7,10 @@ export const LOCALES = ["en", "ha", "fr", "zh", "es", "ar"] as const;
 export const DEFAULT_LOCALE = "en";
 
 export const OG_IMAGE = {
-  url: "https://res.cloudinary.com/dlbcsvcys/image/upload/v1757885748/m3_q3yrqs.png",
+  url: `${SITE_URL}/og-card.png`,
   width: 1200,
-  height: 1200,
-  alt: "criptichood",
+  height: 630,
+  alt: "criptichood: Build AI tools that do the work.",
 };
 
 export const SEO_KEYWORDS = [

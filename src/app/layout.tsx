@@ -10,7 +10,6 @@ import { headers } from 'next/headers';
 import { match } from '@formatjs/intl-localematcher';
 import Negotiator from 'negotiator';
 import { ScrollToTop } from '@/components/common/scroll-to-top';
-import { SocialRail } from '@/components/common/social-rail';
 import { ChatbotWidget } from '@/components/chatbot/chatbot-widget';
 import { baseFontVariables, localeFontVariables } from '@/lib/fonts';
 import { CONTACT_EMAIL, GITHUB_URL, TELEGRAM_URL } from '@/lib/data';
@@ -120,7 +119,9 @@ export default async function RootLayout(
     children
   } = props;
 
-  // Detect the locale from request headers
+  // Detect the locale and per-request CSP nonce from proxy headers
+  const headerList = await headers();
+  const nonce = headerList.get('x-nonce') ?? undefined;
   const lang = await getLocale();
   const isRtl = rtlLocales.includes(lang);
   const dictionary = await getDictionary(lang);
@@ -129,6 +130,14 @@ export default async function RootLayout(
     <html lang={lang} dir={isRtl ? 'rtl' : 'ltr'} className={`!scroll-smooth ${baseFontVariables} ${localeFontVariables[lang] ?? ''}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d){r.classList.add('dark');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.style.colorScheme='light';}}catch(e){}})();",
+          }}
+        />
+        <script
+          nonce={nonce}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
@@ -155,17 +164,15 @@ export default async function RootLayout(
       </head>
       <body className="font-body antialiased">
         <ThemeProvider
-          attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
           <Header lang={lang} dictionary={dictionary.nav} />
-          <SocialRail lang={lang} />
-          <main className="overflow-x-hidden lg:ps-20">{children}</main>
+          <main className="overflow-x-hidden">{children}</main>
           <Footer lang={lang} />
           <Toaster />
-          <div className="fixed bottom-24 end-4 z-40">
+          <div className="fixed bottom-20 end-3 sm:bottom-24 sm:end-4 z-40">
             <ScrollToTop />
           </div>
           <ChatbotWidget dictionary={dictionary.chatbot} />

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CONTACT_EMAIL, SOCIAL_LINKS, TELEGRAM_URL } from "@/lib/data";
+import { CONTACT_EMAIL, TELEGRAM_URL } from "@/lib/data";
 import { sendContactMessage } from "@/ai/flows/contact-flow";
 import { useState } from "react";
 import { ContactFormSchema, INPUT_LIMITS } from "@/lib/schemas";
@@ -222,23 +222,6 @@ export function Contact({ dictionary }: { dictionary: Dictionary["contact"] }) {
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
                   {CONTACT_EMAIL}
                 </a>
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold font-headline mb-4">{dictionary.social.title}</h3>
-              <div className="flex items-center gap-6">
-                {SOCIAL_LINKS.map(({ name, url, Icon }) => (
-                  <a
-                    key={name}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={name}
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <Icon className="h-7 w-7" />
-                  </a>
-                ))}
               </div>
             </div>
           </div>

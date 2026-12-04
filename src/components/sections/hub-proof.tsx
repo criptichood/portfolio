@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
 interface HubProofProps {
   lang: string;
@@ -35,13 +36,17 @@ export const HubProof = ({ lang }: HubProofProps) => {
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary-container px-6 py-3 text-sm font-medium text-on-primary-container transition-colors hover:bg-primary hover:text-on-primary"
                 >
                   Open Portfolio
-                  <ArrowRight className="h-4 w-4" />
+                  <PendingLinkIcon>
+                    <ArrowRight className="h-4 w-4" />
+                  </PendingLinkIcon>
                 </Link>
                 <Link
                   href={`/${lang}/portfolio#contact`}
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-outline-variant px-5 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary/50 hover:text-primary"
                 >
-                  <Mail className="h-4 w-4" />
+                  <PendingLinkIcon>
+                    <Mail className="h-4 w-4" />
+                  </PendingLinkIcon>
                   Get in touch
                 </Link>
               </div>
