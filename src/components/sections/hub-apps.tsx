@@ -70,7 +70,7 @@ const SecondaryDestinationTile = ({ item }: { item: HubDestination }) => {
   const isLive = item.status === "live" && Boolean(item.url);
 
   const inner = (
-    <div className="flex h-full flex-col justify-between p-5 sm:p-7 bg-card transition-colors duration-200 group-hover:bg-surface-container-low/50">
+    <div className="flex h-full flex-col justify-between p-4 sm:p-7 bg-card transition-colors duration-200 group-hover:bg-surface-container-low/50">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="font-label-mono text-xs text-on-surface-variant">

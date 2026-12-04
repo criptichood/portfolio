@@ -55,7 +55,7 @@ export function ChatbotWidget({ dictionary }: { dictionary: Dictionary["chatbot"
   }, [isOpen]);
 
   return (
-    <div className="fixed bottom-6 end-4 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-3 sm:bottom-6 sm:end-4 z-50 flex flex-col items-end gap-3">
       <AnimatePresence>
         {isOpen && (
           <ChatInterface dictionary={dictionary} onClose={() => setIsOpen(false)} />
@@ -63,7 +63,7 @@ export function ChatbotWidget({ dictionary }: { dictionary: Dictionary["chatbot"
       </AnimatePresence>
       <Button
         className={cn(
-          "h-12 w-12 rounded-full bg-accent px-0 shadow-lg hover:bg-accent/90 md:w-auto md:gap-2 md:px-4",
+          "h-11 w-11 rounded-full bg-primary text-primary-foreground px-0 shadow-md ring-1 ring-primary/20 hover:bg-primary/90 md:h-12 md:w-auto md:gap-2 md:px-4",
           isOpen && "max-md:hidden"
         )}
         onClick={() => setIsOpen((open) => !open)}
