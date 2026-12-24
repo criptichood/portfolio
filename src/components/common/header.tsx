@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, Globe, Mail } from "lucide-react";
+import { Menu, Mail } from "lucide-react";
 import { BrandMark } from "@/components/common/brand-mark";
+import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 import { BRAND_NAME } from "@/lib/site";
 import type { Dictionary } from "@/types/dictionary";
@@ -12,28 +13,12 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { usePathname } from "next/navigation";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
-const locales = [
-  { code: "en", name: "English" },
-  { code: "ha", name: "Hausa" },
-  { code: "fr", name: "Français" },
-  { code: "zh", name: "中文" },
-  { code: "es", name: "Español" },
-  { code: "ar", name: "العربية" },
-];
 
 interface HeaderProps {
-  lang: string;
   dictionary: Dictionary["nav"];
 }
 
-export const Header = ({ lang, dictionary }: HeaderProps) => {
+export const Header = ({ dictionary }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -48,35 +33,24 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
 
   const navItems = [
     {
-      href: `/${lang}`,
+      href: "/",
       label: dictionary.home,
-      isActive: pathname === `/${lang}`,
+      isActive: pathname === "/",
     },
     {
-      href: `/${lang}#explore`,
+      href: "/#explore",
       label: "Explore",
       isActive: false,
     },
     {
-      href: `/${lang}/portfolio`,
+      href: "/portfolio",
       label: "Portfolio",
       isActive:
-        pathname?.startsWith(`/${lang}/portfolio`) ||
-        pathname?.startsWith(`/${lang}/work`) ||
+        pathname?.startsWith("/portfolio") ||
+        pathname?.startsWith("/work") ||
         false,
     },
   ];
-
-  const getRedirectedPath = (locale: string) => {
-    if (!pathname) return `/${locale}`;
-    const segments = pathname.split("/");
-    const hasLocale = locales.some((item) => item.code === segments[1]);
-    if (hasLocale) {
-      segments[1] = locale;
-      return segments.join("/");
-    }
-    return `/${locale}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
-  };
 
   return (
     <header
@@ -89,8 +63,9 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
     >
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link
-          href={`/${lang}`}
-          className="flex items-center gap-2.5 font-bold text-lg font-headline"
+          href="/"
+          className="notranslate flex items-center gap-2.5 font-bold text-lg font-headline"
+          translate="no"
         >
           <BrandMark className="h-7 w-7" />
           {BRAND_NAME}
@@ -114,7 +89,7 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <Link
-            href={`/${lang}/portfolio#contact`}
+            href="/portfolio#contact"
             aria-label={dictionary.getInTouch}
             title={dictionary.getInTouch}
             className="hidden md:inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-accent/10 hover:text-primary transition-colors"
@@ -124,23 +99,7 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
             </PendingLinkIcon>
             <span className="hidden lg:inline">{dictionary.getInTouch}</span>
           </Link>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon">
-                <Globe className="h-[1.2rem] w-[1.2rem]" />
-                <span className="sr-only">Change language</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {locales.map((locale) => (
-                <DropdownMenuItem key={locale.code} asChild>
-                  <Link href={getRedirectedPath(locale.code)}>
-                    {locale.name}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <LanguageSwitcher />
           <div className="md:hidden">
             <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -152,8 +111,9 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
               <SheetContent side="left">
                 <div className="flex flex-col p-6">
                   <Link
-                    href={`/${lang}`}
-                    className="flex items-center gap-2.5 font-bold text-lg font-headline mb-8"
+                    href="/"
+                    className="notranslate flex items-center gap-2.5 font-bold text-lg font-headline mb-8"
+                    translate="no"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <BrandMark className="h-7 w-7" />
@@ -177,7 +137,7 @@ export const Header = ({ lang, dictionary }: HeaderProps) => {
                     ))}
                   </nav>
                   <Link
-                    href={`/${lang}/portfolio#contact`}
+                    href="/portfolio#contact"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="mt-8 flex items-center gap-2 rounded-lg border border-outline-variant px-3 py-2.5 text-sm font-medium text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-colors"
                   >

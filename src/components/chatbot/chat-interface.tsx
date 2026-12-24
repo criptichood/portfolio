@@ -8,9 +8,8 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { askChatbot } from '@/ai/flows/chatbot-flow';
-import { ChatbotLocaleSchema, ChatVisitorSchema, INPUT_LIMITS, sanitizeVisitorName } from '@/lib/schemas';
+import { ChatVisitorSchema, INPUT_LIMITS, sanitizeVisitorName } from '@/lib/schemas';
 import { TELEGRAM_URL } from '@/lib/data';
-import { usePathname } from 'next/navigation';
 import type { Dictionary } from '@/types/dictionary';
 
 type Message = {
@@ -48,10 +47,7 @@ export function ChatInterface({
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const pathname = usePathname();
 
-  const parsedLang = ChatbotLocaleSchema.safeParse(pathname.split('/')[1]);
-  const lang = parsedLang.success ? parsedLang.data : 'en';
   const hasUnread = view === 'home' && messages.at(-1)?.role === 'model';
 
   useEffect(() => {
@@ -159,7 +155,7 @@ export function ChatInterface({
 
     try {
       const history = newMessages.slice(-21, -1).map(({ role, content }) => ({ role, content }));
-      const response = await askChatbot({ history, message, lang, visitor: activeVisitor });
+      const response = await askChatbot({ history, message, lang: 'en', visitor: activeVisitor });
       setMessages((prev) => [
         ...prev,
         {
@@ -378,7 +374,7 @@ export function ChatInterface({
                               if (contactEl) {
                                 contactEl.scrollIntoView({ behavior: 'smooth' });
                               } else {
-                                window.location.assign(`/${lang}#contact`);
+                                window.location.assign('/portfolio#contact');
                               }
                             }}
                           >
