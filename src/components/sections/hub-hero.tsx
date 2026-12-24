@@ -3,11 +3,7 @@ import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 import { HubHeroAmbient } from "@/components/sections/hub-hero-ambient";
 
-interface HubHeroProps {
-  lang: string;
-}
-
-export const HubHero = ({ lang }: HubHeroProps) => {
+export const HubHero = () => {
   return (
     <section
       id="home"
@@ -34,7 +30,7 @@ export const HubHero = ({ lang }: HubHeroProps) => {
               <ArrowDown className="h-4 w-4" />
             </a>
             <Link
-              href={`/${lang}/portfolio`}
+              href="/portfolio"
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-outline-variant bg-surface-container-low/80 backdrop-blur-sm px-5 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary/50 hover:text-primary"
             >
               View Portfolio

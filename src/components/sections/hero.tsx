@@ -106,7 +106,7 @@ const TERMINAL_LINES: TermToken[][] = [
   [{ text: "}" }],
 ];
 
-export function Hero({ dictionary, lang }: { dictionary: Dictionary["hero"]; lang: string }) {
+export const Hero = ({ dictionary }: { dictionary: Dictionary["hero"] }) => {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background Decorative Gradient */}
@@ -131,13 +131,13 @@ export function Hero({ dictionary, lang }: { dictionary: Dictionary["hero"]; lan
             {/* CTAs */}
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center gap-4 mb-12">
               <Link
-                href={`/${lang}/portfolio#work`}
+                href="/portfolio#work"
                 className="w-full sm:w-auto text-center font-caption text-caption bg-primary-container text-on-primary-container px-8 py-3 rounded hover:bg-[#2E4594] transition-all duration-300 hover:scale-[1.02]"
               >
                 {dictionary.cta1}
               </Link>
               <Link
-                href={`/${lang}/portfolio#contact`}
+                href="/portfolio#contact"
                 className="w-full sm:w-auto text-center font-caption text-caption border border-outline-variant text-on-background px-8 py-3 rounded hover:bg-surface-variant transition-all duration-300 hover:scale-[1.02]"
               >
                 {dictionary.cta2}

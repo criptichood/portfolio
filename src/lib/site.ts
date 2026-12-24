@@ -2,9 +2,7 @@ export const BRAND_NAME = "criptichood";
 
 export const SITE_URL = "https://criptichood.com";
 
-export const LOCALES = ["en", "ha", "fr", "zh", "es", "ar"] as const;
-
-export const DEFAULT_LOCALE = "en";
+export const LEGACY_LOCALES = ["en", "ha", "fr", "zh", "es", "ar"] as const;
 
 export const OG_IMAGE = {
   url: `${SITE_URL}/og-card.png`,
@@ -25,6 +23,4 @@ export const SEO_KEYWORDS = [
   "iBuild3",
 ];
 
-export function localeUrl(lang: string, path = "") {
-  return `${SITE_URL}/${lang}${path}`;
-}
+export const siteUrl = (path = "") => `${SITE_URL}${path}`;

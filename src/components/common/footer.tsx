@@ -9,19 +9,15 @@ import {
 import { BRAND_NAME } from "@/lib/site";
 import { getDictionary } from "@/lib/dictionaries";
 
-interface FooterProps {
-  lang: string;
-}
-
-export const Footer = async ({ lang }: FooterProps) => {
-  const dictionary = await getDictionary(lang);
+export const Footer = () => {
+  const dictionary = getDictionary();
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { href: `/${lang}`, label: dictionary.nav.home },
-    { href: `/${lang}#explore`, label: "Explore" },
-    { href: `/${lang}/portfolio`, label: "Portfolio" },
-    { href: `/${lang}/portfolio#contact`, label: dictionary.nav.getInTouch },
+    { href: "/", label: dictionary.nav.home },
+    { href: "/#explore", label: "Explore" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/portfolio#contact", label: dictionary.nav.getInTouch },
   ];
 
   const socialItems = [
@@ -35,8 +31,9 @@ export const Footer = async ({ lang }: FooterProps) => {
         <div className="grid gap-8 md:grid-cols-3">
           <div className="space-y-4">
             <Link
-              href={`/${lang}`}
-              className="flex items-center gap-2.5 font-bold text-xl font-headline"
+              href="/"
+              className="notranslate flex items-center gap-2.5 font-bold text-xl font-headline"
+              translate="no"
             >
               <BrandMark className="h-7 w-7" />
               {BRAND_NAME}

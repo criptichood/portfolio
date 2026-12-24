@@ -2,17 +2,13 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
-interface HubProofProps {
-  lang: string;
-}
-
 const PROOF_METRICS = [
   { value: "5+", label: "Years shipping production software" },
   { value: "40+", label: "Projects & systems delivered" },
   { value: "GrowencyAI · iBuild3", label: "Co-founder & lead engineering roles" },
 ];
 
-export const HubProof = ({ lang }: HubProofProps) => {
+export const HubProof = () => {
   return (
     <section className="py-16 md:py-24 border-t border-outline-variant/60">
       <div className="container mx-auto max-w-6xl px-4 md:px-6">
@@ -32,7 +28,7 @@ export const HubProof = ({ lang }: HubProofProps) => {
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <Link
-                  href={`/${lang}/portfolio`}
+                  href="/portfolio"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary-container px-6 py-3 text-sm font-medium text-on-primary-container transition-colors hover:bg-primary hover:text-on-primary"
                 >
                   Open Portfolio
@@ -41,7 +37,7 @@ export const HubProof = ({ lang }: HubProofProps) => {
                   </PendingLinkIcon>
                 </Link>
                 <Link
-                  href={`/${lang}/portfolio#contact`}
+                  href="/portfolio#contact"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-outline-variant px-5 py-3 text-sm font-medium text-on-surface transition-colors hover:border-primary/50 hover:text-primary"
                 >
                   <PendingLinkIcon>

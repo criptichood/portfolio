@@ -4,7 +4,7 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import type { Dictionary } from "@/types/dictionary";
 
-export function Work({ dictionary }: { dictionary: Dictionary["work"]; lang: string }) {
+export const Work = ({ dictionary }: { dictionary: Dictionary["work"] }) => {
   const projects = dictionary.projectsData;
   return (
     <section id="work" className="py-20 md:py-32 bg-surface-container-low">
