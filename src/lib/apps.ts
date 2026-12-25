@@ -35,6 +35,29 @@ const rawHubDestinations: HubDestination[] = [
     category: "flagship",
     accessLabel: "Site Walks",
     scene: "sitestories",
+    phoneScreenshots: [
+      {
+        slot: "left",
+        device: "iphone",
+        label: "Walkthrough",
+        src: "https://res.cloudinary.com/dwszp4w8i/image/upload/v1798209466/left-walkthrogh_ynhzuf.jpg",
+        alt: "SiteStories mobile room walkthrough screen on iPhone",
+      },
+      {
+        slot: "center",
+        device: "iphone",
+        label: "Projects",
+        src: "https://res.cloudinary.com/dwszp4w8i/image/upload/v1798209468/center-projects-dash_ctqs3f.jpg",
+        alt: "SiteStories projects dashboard screen on iPhone",
+      },
+      {
+        slot: "right",
+        device: "android",
+        label: "Daily log PDF",
+        src: "https://res.cloudinary.com/dwszp4w8i/image/upload/v1798209466/right-daily-log-pdf_z67r43.jpg",
+        alt: "SiteStories exported daily log PDF screen on Android",
+      },
+    ],
   },
   {
     id: "tools",
