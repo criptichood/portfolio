@@ -3,9 +3,13 @@ import { ArrowRight, Mail } from "lucide-react";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
 const PROOF_METRICS = [
-  { value: "5+", label: "Years shipping production software" },
-  { value: "40+", label: "Projects & systems delivered" },
-  { value: "GrowencyAI · iBuild3", label: "Co-founder & lead engineering roles" },
+  { index: "01", value: "5+", label: "Years shipping production software" },
+  { index: "02", value: "40+", label: "Projects & systems delivered" },
+  {
+    index: "03",
+    value: "GrowencyAI · iBuild3",
+    label: "Co-founder & lead engineering roles",
+  },
 ];
 
 export const HubProof = () => {
@@ -54,8 +58,13 @@ export const HubProof = () => {
                   key={item.label}
                   className="rounded-xl border border-outline-variant/60 bg-surface-container-low px-5 py-4"
                 >
-                  <div className="font-headline text-xl font-semibold text-on-surface">
-                    {item.value}
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="font-headline text-xl font-semibold text-on-surface">
+                      {item.value}
+                    </div>
+                    <span className="font-label-mono text-[11px] text-on-surface-variant">
+                      {item.index}
+                    </span>
                   </div>
                   <div className="text-sm text-on-surface-variant mt-0.5">
                     {item.label}

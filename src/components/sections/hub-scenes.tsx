@@ -1,146 +1,12 @@
-import {
-  AlertCircle,
-  Check,
-  FileText,
-  MessageSquare,
-  Plus,
-  Search,
-  Sparkles,
-} from "lucide-react";
+import { FileText, Plus, Search, Sparkles } from "lucide-react";
 import { ErrorBoundary } from "@/components/common/error-boundary";
 import { IdeaBoardViewer } from "@/components/sections/idea-board-viewer";
-import type { DestinationScene, HubPreviewImage } from "@/types/hub";
-
-export const SiteStoriesScene = () => {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex items-end justify-center gap-1.5 sm:gap-2.5 py-2 max-w-full select-none"
-    >
-      {/* Left story: 01 Living room — Action Required */}
-      <div className="w-[82px] sm:w-[90px] min-h-[154px] sm:min-h-[168px] shrink-0 rounded-2xl border border-outline-variant/80 bg-card p-1 sm:p-1.5 shadow-sm transition-transform duration-500 ease-out group-hover:-translate-x-2 group-hover:-rotate-3 motion-reduce:transition-none motion-reduce:transform-none flex">
-        <div className="relative flex flex-1 flex-col justify-between gap-2 rounded-[10px] bg-surface-container p-2">
-          <div className="space-y-1.5">
-            <div className="flex gap-1">
-              <span className="h-0.5 flex-1 rounded-full bg-on-surface" />
-              <span className="h-0.5 flex-1 rounded-full bg-outline-variant" />
-              <span className="h-0.5 flex-1 rounded-full bg-outline-variant" />
-            </div>
-            <span className="inline-block rounded bg-card/90 px-1.5 py-0.5 font-label-mono text-[8px] text-on-surface-variant">
-              01 / 03
-            </span>
-          </div>
-
-          <div className="flex flex-col items-start gap-1 rounded-md border border-amber-500/35 bg-amber-500/10 px-1.5 py-1.5">
-            <span className="inline-flex items-center gap-1 font-label-mono text-[7.5px] font-medium text-amber-700 dark:text-amber-300">
-              <AlertCircle className="h-2.5 w-2.5 shrink-0" />
-              Action
-            </span>
-            <p className="text-[8px] leading-tight text-on-surface">
-              Window joint open
-            </p>
-          </div>
-
-          <div className="space-y-0.5">
-            <p className="font-headline text-[9.5px] font-semibold leading-tight text-on-surface">
-              Living room
-            </p>
-            <p className="text-[8px] leading-tight text-on-surface-variant">
-              Next: Drywall
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Center focal story: 02 Kitchen — Pinned photo note */}
-      <div className="w-[108px] sm:w-[122px] min-h-[184px] sm:min-h-[200px] shrink-0 rounded-2xl border border-primary/50 bg-card p-1 sm:p-1.5 shadow-md -translate-y-2 transition-transform duration-500 ease-out group-hover:-translate-y-3 motion-reduce:transition-none motion-reduce:transform-none flex">
-        <div className="relative flex flex-1 flex-col justify-between gap-2 rounded-[10px] bg-primary/10 dark:bg-primary/20 p-2">
-          <div className="space-y-1.5">
-            <div className="flex gap-1">
-              <span className="h-0.5 flex-1 rounded-full bg-primary" />
-              <span className="h-0.5 flex-1 rounded-full bg-primary" />
-              <span className="h-0.5 flex-1 rounded-full bg-outline-variant" />
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="rounded bg-card/90 px-1.5 py-0.5 font-label-mono text-[8px] font-medium text-on-surface">
-                02 / 03
-              </span>
-              <span className="font-label-mono text-[8px] text-primary">
-                Walk
-              </span>
-            </div>
-          </div>
-
-          {/* Room photo mock with numbered pin anchored on the exact spot */}
-          <div className="relative space-y-1.5">
-            <div className="relative h-14 w-full rounded-md border border-outline-variant/70 bg-card/70 p-1.5">
-              <div className="grid h-full grid-cols-2 gap-1.5">
-                <div className="rounded-sm border border-outline-variant/60 bg-surface-container-low" />
-                <div className="rounded-sm border border-outline-variant/60 bg-surface-container-low" />
-              </div>
-
-              {/* Numbered pin anchored to the spot */}
-              <span className="absolute right-2 top-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-primary font-label-mono text-[8px] font-bold text-on-primary shadow-sm ring-2 ring-card">
-                1
-              </span>
-            </div>
-
-            {/* Pinned client note bubble */}
-            <div className="flex items-start gap-1 rounded-lg border border-primary/35 bg-card px-1.5 py-1 shadow-sm">
-              <MessageSquare className="h-2.5 w-2.5 text-primary shrink-0 mt-0.5" />
-              <p className="text-[8px] leading-tight font-medium text-on-surface">
-                Island outlet height
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-0.5">
-            <p className="font-headline text-[10px] font-semibold leading-tight text-on-surface">
-              Kitchen
-            </p>
-            <p className="text-[8px] leading-tight text-on-surface-variant">
-              Next: Cabinets
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Right story: 03 Hallway — Approved */}
-      <div className="w-[82px] sm:w-[90px] min-h-[154px] sm:min-h-[168px] shrink-0 rounded-2xl border border-outline-variant/80 bg-card p-1 sm:p-1.5 shadow-sm transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:rotate-3 motion-reduce:transition-none motion-reduce:transform-none flex">
-        <div className="relative flex flex-1 flex-col justify-between gap-2 rounded-[10px] bg-surface-container p-2">
-          <div className="space-y-1.5">
-            <div className="flex gap-1">
-              <span className="h-0.5 flex-1 rounded-full bg-on-surface" />
-              <span className="h-0.5 flex-1 rounded-full bg-on-surface" />
-              <span className="h-0.5 flex-1 rounded-full bg-on-surface" />
-            </div>
-            <span className="inline-block rounded bg-card/90 px-1.5 py-0.5 font-label-mono text-[8px] text-on-surface-variant">
-              03 / 03
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 py-2">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600/20 text-emerald-700 dark:text-emerald-300">
-              <Check className="h-3 w-3" />
-            </span>
-            <span className="font-label-mono text-[8px] font-medium text-emerald-700 dark:text-emerald-300">
-              Approved
-            </span>
-          </div>
-
-          <div className="space-y-0.5">
-            <p className="font-headline text-[9.5px] font-semibold leading-tight text-on-surface">
-              Hallway
-            </p>
-            <p className="text-[8px] leading-tight text-on-surface-variant">
-              Next: Prime coat
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+import { SiteStoriesShowcase } from "@/components/sections/site-stories-showcase";
+import type {
+  DestinationScene,
+  HubPhoneScreenshot,
+  HubPreviewImage,
+} from "@/types/hub";
 
 export const ToolsPaletteScene = () => {
   return (
@@ -230,11 +96,13 @@ export const LearnStackScene = () => {
 interface DestinationScenePreviewProps {
   scene: DestinationScene;
   previewImage?: HubPreviewImage;
+  phoneScreenshots?: readonly HubPhoneScreenshot[];
 }
 
 export const DestinationScenePreview = ({
   scene,
   previewImage,
+  phoneScreenshots,
 }: DestinationScenePreviewProps) => {
   switch (scene) {
     case "idea-board":
@@ -244,7 +112,7 @@ export const DestinationScenePreview = ({
         </ErrorBoundary>
       ) : null;
     case "sitestories":
-      return <SiteStoriesScene />;
+      return <SiteStoriesShowcase screenshots={phoneScreenshots} />;
     case "tools":
       return <ToolsPaletteScene />;
     case "learn":

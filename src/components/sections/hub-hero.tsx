@@ -7,11 +7,11 @@ export const HubHero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen min-h-[100svh] flex flex-col justify-between border-b border-outline-variant/60 pt-[calc(6rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] md:pt-28 md:pb-10 overflow-hidden"
+      className="relative min-h-[84svh] lg:min-h-[82svh] flex flex-col justify-between border-b border-outline-variant/60 pt-[calc(6rem+env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] md:pt-28 md:pb-10 overflow-hidden"
     >
       <HubHeroAmbient />
 
-      <div className="container mx-auto max-w-6xl px-4 md:px-6 flex-1 flex flex-col justify-center py-8 sm:py-10 md:py-16">
+      <div className="container mx-auto max-w-6xl px-4 md:px-6 flex-1 flex flex-col justify-center py-8 sm:py-10 md:py-14">
         <div className="max-w-3xl space-y-5 sm:space-y-6">
           <h1 className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface tracking-tight text-balance">
             Build AI tools that do the work.

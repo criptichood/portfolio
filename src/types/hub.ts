@@ -32,6 +32,15 @@ export const HubPreviewImageSchema = z.object({
 });
 export type HubPreviewImage = z.infer<typeof HubPreviewImageSchema>;
 
+export const HubPhoneScreenshotSchema = z.object({
+  slot: z.enum(["left", "center", "right"]),
+  device: z.enum(["iphone", "android"]),
+  label: z.string().min(1),
+  src: z.string().min(1).optional(),
+  alt: z.string().min(1),
+});
+export type HubPhoneScreenshot = z.infer<typeof HubPhoneScreenshotSchema>;
+
 export const HubDestinationSchema = z.object({
   id: z.string().min(1),
   indexLabel: z.string().min(1),
@@ -44,5 +53,6 @@ export const HubDestinationSchema = z.object({
   accessLabel: z.string().min(1),
   scene: DestinationSceneSchema,
   previewImage: HubPreviewImageSchema.optional(),
+  phoneScreenshots: z.array(HubPhoneScreenshotSchema).length(3).optional(),
 });
 export type HubDestination = z.infer<typeof HubDestinationSchema>;
