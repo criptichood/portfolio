@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { OPEN_SOURCE_PROJECTS } from "@/lib/open-source";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,5 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    ...OPEN_SOURCE_PROJECTS.map((project) => ({
+      url: siteUrl(`/projects/${project.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }

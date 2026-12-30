@@ -38,7 +38,7 @@
       },
       {
         "icon": "Code",
-        "value": "5",
+        "value": "4",
         "label": "Open-source repos"
       },
       {
@@ -69,7 +69,7 @@
       },
       {
         "icon": "Code",
-        "value": "5",
+        "value": "4",
         "label": "Open-source repos"
       },
       {
@@ -347,16 +347,6 @@
           "Systems"
         ],
         "url": "https://github.com/criptichood/ingall"
-      },
-      {
-        "name": "Portfolio",
-        "description": "This site: Next.js, TypeScript, Tailwind CSS, and a Gemini-powered assistant.",
-        "topics": [
-          "Next.js",
-          "TypeScript",
-          "AI"
-        ],
-        "url": "https://github.com/criptichood/portfolio"
       }
     ]
   },

@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Globe, MonitorOff, ShieldCheck, Usb, Video } from "lucide-react";
+import { ArrowUpRight, MonitorOff, ShieldCheck, Usb, Video } from "lucide-react";
 import { GITHUB_URL, GithubIcon } from "@/lib/data";
+import { OPEN_SOURCE_SLUGS } from "@/lib/open-source";
 import type { Dictionary } from "@/types/dictionary";
 
 const REPO_ICONS: Record<string, typeof Usb> = {
@@ -10,7 +12,6 @@ const REPO_ICONS: Record<string, typeof Usb> = {
   LazyScreenRecorder: Video,
   DisplayControl: MonitorOff,
   "Ingall Firewall": ShieldCheck,
-  Portfolio: Globe,
 };
 
 export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"] }) {
@@ -18,7 +19,7 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
   const repos = dictionary.repos;
 
   return (
-    <section id="github" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32">
+    <section id="github" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32 scroll-mt-20">
       <motion.header
         className="text-center mb-16 lg:mb-20"
         initial={{ opacity: 0, y: 20 }}
@@ -41,6 +42,8 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
           const inProgress = repo.description
             .toLowerCase()
             .includes("in progress");
+          const slug = OPEN_SOURCE_SLUGS[repo.name];
+          const repoPath = repo.url.replace("https://github.com/", "");
 
           return (
             <motion.div
@@ -50,12 +53,7 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.08 * index, ease: "easeOut" }}
             >
-              <a
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card-void group rounded-2xl h-full p-6 flex flex-col relative overflow-hidden hover:border-primary/30 transition-colors"
-              >
+              <div className="card-void group rounded-2xl h-full p-6 flex flex-col relative overflow-hidden hover:border-primary/30 transition-colors">
                 <div className="h-full flex flex-col">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -79,7 +77,16 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
                   </div>
                   <div className="mt-auto pt-8 space-y-4">
                     <h3 className="font-headline-md text-2xl font-semibold text-on-surface group-hover:text-primary transition-colors">
-                      {repo.name}
+                      {slug ? (
+                        <Link
+                          href={`/projects/${slug}`}
+                          className="focus:outline-none after:absolute after:inset-0"
+                        >
+                          {repo.name}
+                        </Link>
+                      ) : (
+                        repo.name
+                      )}
                     </h3>
                     <p className="font-body-md text-body-md text-on-surface-variant">{repo.description}</p>
                     <div className="flex flex-wrap gap-2 pt-2">
@@ -92,9 +99,28 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
                         </span>
                       ))}
                     </div>
+                    <div className="relative z-10 flex items-center justify-between gap-3 border-t border-outline-variant/40 pt-4 font-label-mono text-[11px] text-on-surface-variant">
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-w-0 items-center gap-2 transition-colors hover:text-primary"
+                      >
+                        <GithubIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{repoPath}</span>
+                      </a>
+                      {slug && (
+                        <Link
+                          href={`/projects/${slug}`}
+                          className="shrink-0 text-primary hover:underline"
+                        >
+                          Details
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </a>
+              </div>
             </motion.div>
           );
         })}
