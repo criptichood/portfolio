@@ -110,6 +110,10 @@ All user-facing copy must follow `WRITING_GUIDE.md`. It covers identity, tone, b
 
 Development happens on the `dev` branch. `main` is treated as the stable release branch. See `docs/portfolio-copy-brief.md` for the current handoff and pending work.
 
+## License
+
+The source code in this repository is licensed under the [MIT License](LICENSE). Personal copy, images, and project descriptions remain the property of Emmanuel Galadima.
+
 ## Security notes
 
 - Never commit `.env.local` or any file with live keys. Only `example.env` belongs in git. See `.cursor/rules/env-local.mdc`.

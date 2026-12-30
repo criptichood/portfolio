@@ -1,6 +1,14 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe, MonitorOff, ShieldCheck, Usb, Video } from "lucide-react";
 import { GITHUB_URL, GithubIcon } from "@/lib/data";
 import type { Dictionary } from "@/types/dictionary";
+
+const REPO_ICONS: Record<string, typeof Usb> = {
+  USBMode: Usb,
+  LazyScreenRecorder: Video,
+  DisplayControl: MonitorOff,
+  "Ingall Firewall": ShieldCheck,
+  Portfolio: Globe,
+};
 
 export const HubOpenSource = ({
   dictionary,
@@ -24,12 +32,13 @@ export const HubOpenSource = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {repos.map((repo) => {
             const inProgress = repo.description
               .toLowerCase()
               .includes("in progress");
             const repoPath = repo.url.replace("https://github.com/", "");
+            const Icon = REPO_ICONS[repo.name];
 
             return (
               <a
@@ -42,7 +51,11 @@ export const HubOpenSource = ({
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
-                      <GithubIcon className="h-4 w-4 text-primary" />
+                      {Icon ? (
+                        <Icon className="h-4 w-4 text-primary" />
+                      ) : (
+                        <GithubIcon className="h-4 w-4 text-primary" />
+                      )}
                     </div>
                     {inProgress && (
                       <span className="rounded-full border border-outline-variant/70 bg-surface-container-low px-2.5 py-0.5 font-label-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
@@ -73,8 +86,9 @@ export const HubOpenSource = ({
                       </span>
                     ))}
                   </div>
-                  <div className="truncate border-t border-outline-variant/40 pt-4 font-label-mono text-[11px] text-on-surface-variant">
-                    {repoPath}
+                  <div className="flex items-center gap-2 truncate border-t border-outline-variant/40 pt-4 font-label-mono text-[11px] text-on-surface-variant">
+                    <GithubIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{repoPath}</span>
                   </div>
                 </div>
               </a>

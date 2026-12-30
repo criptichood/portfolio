@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { Clock, FolderOpen, Code, Brain } from "lucide-react";
+import { Rocket, FolderOpen, Code, Brain } from "lucide-react";
 import type { Dictionary } from "@/types/dictionary";
 
-const STAT_ICONS: Record<string, typeof Clock> = {
-  Clock,
+const STAT_ICONS: Record<string, typeof Code> = {
   FolderOpen,
+  Rocket,
   Code,
   Brain,
 };
@@ -15,93 +15,62 @@ type TermToken = { text: string; cls?: string };
 const TERMINAL_LINES: TermToken[][] = [
   [
     { text: "import", cls: "token-keyword" },
-    { text: " OpenAI " },
+    { text: " { " },
+    { text: "google", cls: "token-function" },
+    { text: " } " },
     { text: "from", cls: "token-keyword" },
     { text: " " },
-    { text: '"openai"', cls: "token-string" },
+    { text: '"@ai-sdk/google"', cls: "token-string" },
+    { text: ";" },
+  ],
+  [
+    { text: "import", cls: "token-keyword" },
+    { text: " { " },
+    { text: "generateText", cls: "token-function" },
+    { text: " } " },
+    { text: "from", cls: "token-keyword" },
+    { text: " " },
+    { text: '"ai"', cls: "token-string" },
+    { text: ";" },
   ],
   [],
   [
-    { text: "const", cls: "token-keyword" },
+    { text: "export", cls: "token-keyword" },
     { text: " " },
-    { text: "client", cls: "token-function" },
-    { text: " = " },
-    { text: "new", cls: "token-keyword" },
-    { text: " OpenAI({" },
+    { text: "async", cls: "token-keyword" },
+    { text: " " },
+    { text: "function", cls: "token-keyword" },
+    { text: " " },
+    { text: "POST", cls: "token-function" },
+    { text: "(request: Request) {" },
   ],
-  [
-    { text: "  apiKey: " },
-    { text: "process.env.AI_GATEWAY_API_KEY", cls: "token-string" },
-  ],
-  [
-    { text: "  baseURL: " },
-    { text: '"https://ai-gateway.vercel.sh/v1"', cls: "token-string" },
-  ],
-  [{ text: "})" }],
+  [{ text: "  const { message } = await request.json();" }],
   [],
   [
-    { text: "const", cls: "token-keyword" },
-    { text: " " },
-    { text: "stream", cls: "token-function" },
-    { text: " = " },
-    { text: "await", cls: "token-keyword" },
-    { text: " client.responses.stream({" },
+    { text: "  const { text } = await " },
+    { text: "generateText", cls: "token-function" },
+    { text: "({" },
   ],
   [
-    { text: "  model: " },
-    { text: '"google/gemini-3.7-flash"', cls: "token-string" },
+    { text: "    model: " },
+    { text: "google", cls: "token-function" },
+    { text: "(" },
+    { text: '"gemini-3.5-flash-lite"', cls: "token-string" },
+    { text: ")" },
   ],
   [
-    { text: "  instructions: " },
-    { text: '"You are a senior full-stack engineer. Act on the spec and return a deployable plan."', cls: "token-string" },
-  ],
-  [
-    { text: "  input: `Build a fast, accessible web app from this spec...`," },
-  ],
-  [
-    { text: "  tools: [" },
-  ],
-  [
-    { text: "    { type: " },
-    { text: '"function"', cls: "token-string" },
-    { text: ", name: " },
-    { text: '"scaffold"', cls: "token-string" },
+    { text: "    system: " },
+    { text: '"Answer only from the portfolio content."', cls: "token-string" },
     { text: "," },
   ],
-  [
-    { text: "      description: " },
-    { text: '"Scaffold the project structure."', cls: "token-string" },
-  ],
-  [
-    { text: "      parameters: { type: " },
-    { text: '"object"', cls: "token-string" },
-    { text: ", properties: { name: { type: " },
-    { text: '"string"', cls: "token-string" },
-    { text: " } } }," },
-  ],
-  [
-    { text: "  ]," },
-  ],
-  [{ text: "})" }],
+  [{ text: "    prompt: message," }],
+  [{ text: "  });" }],
   [],
   [
-    { text: "for await", cls: "token-keyword" },
-    { text: " (const event " },
-    { text: "of", cls: "token-keyword" },
-    { text: " stream) {" },
-  ],
-  [
-    { text: "  " },
-    { text: "if", cls: "token-keyword" },
-    { text: " (event.type === " },
-    { text: '"response.output_text.delta"', cls: "token-string" },
-    { text: ") {" },
-  ],
-  [
-    { text: "    process.stdout.write(event.delta)" },
-  ],
-  [
-    { text: "  }" },
+    { text: "  return", cls: "token-keyword" },
+    { text: " " },
+    { text: "Response", cls: "token-function" },
+    { text: ".json({ text });" },
   ],
   [{ text: "}" }],
 ];
@@ -146,7 +115,7 @@ export const Hero = ({ dictionary }: { dictionary: Dictionary["hero"] }) => {
             {/* Stat Chips */}
             <div className="animate-fade-up delay-400 flex flex-nowrap overflow-x-auto sm:flex-wrap gap-3 pb-4 sm:pb-0 hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth snap-x">
               {dictionary.stats.map((stat) => {
-                const Icon = STAT_ICONS[stat.icon] ?? Clock;
+                const Icon = STAT_ICONS[stat.icon] ?? Code;
                 return (
                   <div key={stat.label} className="snap-start flex items-center gap-2 px-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded-full whitespace-nowrap shrink-0">
                     <Icon className="w-5 h-5 text-primary" />
@@ -170,7 +139,7 @@ export const Hero = ({ dictionary }: { dictionary: Dictionary["hero"] }) => {
                   <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
                   <div className="w-3 h-3 rounded-full bg-[#28c840]" />
                 </div>
-                <div className="flex-grow text-center font-label-mono text-xs text-[#c5c5d4]">agent.ts</div>
+                <div className="flex-grow text-center font-label-mono text-xs text-[#c5c5d4]">route.ts</div>
               </div>
               {/* Code Content */}
               <div className="p-6 font-label-mono text-label-mono leading-relaxed overflow-x-auto">

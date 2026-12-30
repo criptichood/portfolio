@@ -19,6 +19,18 @@ export const HubHero = () => {
           <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-on-surface-variant max-w-[52ch]">
             Focused apps for real workflows, with more tools and guides on the way. Open one and get something done.
           </p>
+          <div className="flex items-start gap-2.5 text-sm text-on-surface-variant">
+            <span
+              className="mt-1.5 inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-500"
+              aria-hidden="true"
+            />
+            <p>
+              <span className="mr-2 font-label-mono text-xs uppercase tracking-widest text-primary">
+                Currently
+              </span>
+              Building GrowencyAI and open to engineering roles and collaborations.
+            </p>
+          </div>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
             <a

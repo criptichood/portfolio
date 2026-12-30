@@ -3,12 +3,12 @@ import { ArrowRight, Mail } from "lucide-react";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
 const PROOF_METRICS = [
-  { index: "01", value: "5+", label: "Years building software" },
-  { index: "02", value: "40+", label: "Projects shipped" },
+  { index: "01", value: "2", label: "Live products: GrowencyAI and iBuild3" },
+  { index: "02", value: "5", label: "Public open-source repositories" },
   {
     index: "03",
-    value: "GrowencyAI · iBuild3",
-    label: "Co-founder and lead developer roles",
+    value: "3",
+    label: "Roles and research: GrowencyAI, iBuild3, OpenRating",
   },
 ];
 

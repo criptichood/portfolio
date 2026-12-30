@@ -27,19 +27,19 @@
     ],
     "stats": [
       {
-        "icon": "Clock",
-        "value": "5+",
-        "label": "Years building software"
+        "icon": "FolderOpen",
+        "value": "3",
+        "label": "Roles and research"
       },
       {
-        "icon": "FolderOpen",
-        "value": "40+",
-        "label": "Projects shipped"
+        "icon": "Rocket",
+        "value": "2",
+        "label": "Live products"
       },
       {
         "icon": "Code",
-        "value": "12+",
-        "label": "Languages & tools"
+        "value": "5",
+        "label": "Open-source repos"
       },
       {
         "icon": "Brain",
@@ -59,18 +59,18 @@
     "stats": [
       {
         "icon": "Briefcase",
-        "value": "5+",
-        "label": "Years building software"
+        "value": "3",
+        "label": "Roles and research"
       },
       {
         "icon": "Rocket",
-        "value": "40+",
-        "label": "Projects shipped"
+        "value": "2",
+        "label": "Live products"
       },
       {
         "icon": "Code",
-        "value": "12+",
-        "label": "Languages & tools"
+        "value": "5",
+        "label": "Open-source repos"
       },
       {
         "icon": "MemoryStick",
@@ -310,7 +310,7 @@
     "repos": [
       {
         "name": "USBMode",
-        "description": "Share an Android phone's internet and VPN over USB, and transfer files across macOS, Linux, and Windows.",
+        "description": "Share an Android phone's internet and VPN over USB, and transfer files between Android and macOS, Linux, or Windows. No phone app required.",
         "topics": [
           "Go",
           "Tauri",
@@ -320,13 +320,23 @@
       },
       {
         "name": "LazyScreenRecorder",
-        "description": "Screenshot annotation studio and screen recorder with dual 16:9 and 9:16 export.",
+        "description": "Native screenshot annotation studio and screen recorder for macOS, Windows, and Linux, with dual 16:9 and 9:16 export.",
         "topics": [
           "Rust",
           "Tauri",
           "Desktop"
         ],
         "url": "https://github.com/criptichood/lazyscreenrecorder"
+      },
+      {
+        "name": "DisplayControl",
+        "description": "A macOS app and CLI that turns off the built-in display while keeping the lid open, with automatic recovery if the external monitor disconnects.",
+        "topics": [
+          "Rust",
+          "Tauri",
+          "macOS"
+        ],
+        "url": "https://github.com/criptichood/displaycontrol"
       },
       {
         "name": "Ingall Firewall",

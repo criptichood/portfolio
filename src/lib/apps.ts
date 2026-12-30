@@ -7,7 +7,7 @@ const rawHubDestinations: HubDestination[] = [
     indexLabel: "01",
     name: "Idea Board",
     description:
-      "Pin steps, connect them with arrows, and leave notes on a visual corkboard. Give an AI agent a token so it can read the board or pin the next step.",
+      "Capture text, images, links, and voice notes on an infinite board, wire them into ordered steps, and let an AI agent read or update the board through MCP.",
     domain: "ideas.criptichood.com",
     url: "https://ideas.criptichood.com",
     status: "live",
@@ -28,7 +28,7 @@ const rawHubDestinations: HubDestination[] = [
     indexLabel: "02",
     name: "SiteStories",
     description:
-      "Send the week's site photos as a room-by-room walk. Clients pin notes on the exact spot, approve items, and see what's next.",
+      "Turn construction site photos, daily logs, and Friday packs into room-by-room walks. Clients pin notes on the exact spot, approve items, and see what's next.",
     domain: "sitestories.criptichood.com",
     url: "https://sitestories.criptichood.com",
     status: "live",

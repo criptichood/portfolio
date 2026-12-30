@@ -1,9 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe, MonitorOff, ShieldCheck, Usb, Video } from "lucide-react";
 import { GITHUB_URL, GithubIcon } from "@/lib/data";
 import type { Dictionary } from "@/types/dictionary";
+
+const REPO_ICONS: Record<string, typeof Usb> = {
+  USBMode: Usb,
+  LazyScreenRecorder: Video,
+  DisplayControl: MonitorOff,
+  "Ingall Firewall": ShieldCheck,
+  Portfolio: Globe,
+};
 
 export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"] }) {
   const githubUrl = GITHUB_URL;
@@ -28,50 +36,68 @@ export function GitHubShowcase({ dictionary }: { dictionary: Dictionary["github"
       </motion.header>
 
       <div className="grid md:grid-cols-2 gap-8 lg:gap-6">
-        {repos.map((repo, index: number) => (
-          <motion.div
-            key={repo.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.08 * index, ease: "easeOut" }}
-          >
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-void group rounded-2xl h-full p-6 flex flex-col relative overflow-hidden hover:border-primary/30 transition-colors"
+        {repos.map((repo, index: number) => {
+          const Icon = REPO_ICONS[repo.name];
+          const inProgress = repo.description
+            .toLowerCase()
+            .includes("in progress");
+
+          return (
+            <motion.div
+              key={repo.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.08 * index, ease: "easeOut" }}
             >
-              <div className="void-inner h-full flex flex-col">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                      <GithubIcon className="h-5 w-5 text-primary" />
-                    </div>
-                    <span className="font-label-mono text-label-mono text-primary">REPO_{String(index + 1).padStart(2, "0")}</span>
-                  </div>
-                  <ArrowUpRight className="text-on-surface-variant opacity-50 group-hover:text-primary group-hover:opacity-100 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
-                <div className="mt-auto pt-8 space-y-4">
-                  <h3 className="font-headline-md text-2xl font-semibold text-on-surface group-hover:text-primary transition-colors">
-                    {repo.name}
-                  </h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant">{repo.description}</p>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {repo.topics?.map((topic: string) => (
-                      <span
-                        key={topic}
-                        className="px-2.5 py-1 bg-surface-container/70 border border-outline-variant/40 rounded-full text-xs font-label-mono text-on-surface-variant"
-                      >
-                        {topic}
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-void group rounded-2xl h-full p-6 flex flex-col relative overflow-hidden hover:border-primary/30 transition-colors"
+              >
+                <div className="h-full flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                        {Icon ? (
+                          <Icon className="h-5 w-5 text-primary" />
+                        ) : (
+                          <GithubIcon className="h-5 w-5 text-primary" />
+                        )}
+                      </div>
+                      <span className="font-label-mono text-label-mono text-primary">
+                        REPO_{String(index + 1).padStart(2, "0")}
                       </span>
-                    ))}
+                      {inProgress && (
+                        <span className="rounded-full border border-outline-variant/70 bg-surface-container-low px-2.5 py-0.5 font-label-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
+                          In progress
+                        </span>
+                      )}
+                    </div>
+                    <ArrowUpRight className="text-on-surface-variant opacity-50 group-hover:text-primary group-hover:opacity-100 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </div>
+                  <div className="mt-auto pt-8 space-y-4">
+                    <h3 className="font-headline-md text-2xl font-semibold text-on-surface group-hover:text-primary transition-colors">
+                      {repo.name}
+                    </h3>
+                    <p className="font-body-md text-body-md text-on-surface-variant">{repo.description}</p>
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {repo.topics?.map((topic: string) => (
+                        <span
+                          key={topic}
+                          className="px-2.5 py-1 bg-surface-container/70 border border-outline-variant/40 rounded-full text-xs font-label-mono text-on-surface-variant"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </a>
-          </motion.div>
-        ))}
+              </a>
+            </motion.div>
+          );
+        })}
       </div>
 
       <motion.div
