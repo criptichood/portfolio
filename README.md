@@ -117,4 +117,4 @@ The source code in this repository is licensed under the [MIT License](LICENSE).
 ## Security notes
 
 - Never commit `.env.local` or any file with live keys. Only `example.env` belongs in git. See `.cursor/rules/env-local.mdc`.
-- An older `.env` file was committed in September 2025 and removed in November 2026. The Gemini key from that commit must be revoked and rotated in Google AI Studio because it remains in git history. See `docs/portfolio-copy-brief.md`.
+- An older `.env` file was committed in September 2025 and removed in November 2026. It contained only a placeholder value, never a live API key, so no key rotation is required. Keep `.env.local` ignored and never commit real values.

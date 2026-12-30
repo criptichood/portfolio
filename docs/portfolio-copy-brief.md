@@ -87,26 +87,20 @@ Fluid layout risks to watch:
 4. **iBuild3 takeoff vs iBuild3 platform.** There are two separate project cards, "iBuild3" and "AI Construction & Takeoff Platform", plus a case study only on the latter. Decide whether they should be merged or kept distinct.
 5. **`outcome` field.** Present in `en.json` for each project but not rendered by the Work cards. Either render it later or leave it as a content reserve.
 6. **Docs cleanup.** `docs/portfolio-upgrade-plan.md` and `docs/blueprint.md` are historical and still contain old positioning, em dashes, and bullet lists that no longer match the current site. Consider archiving or deleting them once no longer useful.
-7. **Old `.env` in git history.** See below. This is urgent.
+7. **Old `.env` in git history.** Resolved: the committed file contained only a placeholder, never a live key.
 
-## Security warning: rotate the old Gemini key
+## Old `.env` in git history (no secret exposed)
 
 The public repository history includes an old `.env` file:
 
-- Added: commit `dff129c` on 2025-09-15, containing a `GEMINI_API_KEY` value.
+- Added: commit `dff129c` on 2025-09-15.
 - Removed: commit `4cfd41d` on 2026-11-26 ("fix: remove tracked .env file and update gitignore").
 
-Removing the file does not remove it from git history. Because the repository is public, do this now:
-
-1. Go to Google AI Studio, find the key that starts with the value from that old file, and delete or revoke it.
-2. Create a new key and put it only in `.env.local` locally and in Cloudflare/Wrangler secrets for production.
-3. Optional: purge the old `.env` blob from history with `git filter-repo` or BFG and force-push both `main` and `dev`. Rotating the key is the step that matters most; history cleanup is extra.
-
-No other secret file was found in history (`.env.local`, `.dev.vars`, and `service-account.json` were never committed). `wrangler.jsonc` contains only the public Supabase URL. Keep `.env.local` ignored.
+The owner confirmed the file contained only a placeholder value and never held a live API key. No key rotation is required. `.env.local`, `.dev.vars`, and `service-account.json` were never committed, and `.env` remains ignored. `wrangler.jsonc` contains only the public Supabase URL.
 
 ## Public vs private recommendation
 
-Keep the repository public. It is proof of work for job and fellowship applications, and no live secret is in the current tree. Rotate the old Gemini key first. If the owner does not want to rotate and clean history, making it private is the fallback, but that gives up a useful public code sample. Never store service-role keys, real client contracts, or private CRM data in this repo; keep those in server-side secrets or a separate private repo.
+Keep the repository public. It is proof of work for job and fellowship applications, and no live secret is in the tree or history. Never store service-role keys, real client contracts, or private CRM data in this repo; keep those in server-side secrets or a separate private repo.
 
 ## Local git state
 

@@ -51,7 +51,7 @@ Do not use these unless there is a literal, technical reason:
 - **AI takeoff:** do not say it replaces estimators or guarantees accuracy. Human review is part of the workflow; the interface exists so estimators can check and correct quantities.
 - **Ingall Firewall:** in progress. Do not describe it as a finished, shipped firewall. Per-app blocking on macOS depends on a paid Apple Network Extension entitlement and is paused; Linux and Windows backends are implemented but not yet verified on real machines.
 - **USBMode and LazyScreenRecorder:** use descriptions grounded in their READMEs. LazyScreenRecorder has no AI features; do not imply that it does.
-- **Metrics:** stats use verifiable counts: 2 live products (GrowencyAI, iBuild3), 3 roles and research entries (GrowencyAI, iBuild3, OpenRating), and 5 public open-source repositories (USBMode, LazyScreenRecorder, DisplayControl, Ingall Firewall, Portfolio). Do not add new numbers, percentages, user counts, or speed claims without asking the owner for evidence. If a claim cannot be supported, remove the number and state what was built.
+- **Metrics:** stats use verifiable counts: 2 live products (GrowencyAI, iBuild3), 3 roles and research entries (GrowencyAI, iBuild3, OpenRating), and 4 public open-source repositories (USBMode, LazyScreenRecorder, DisplayControl, Ingall Firewall). Do not add new numbers, percentages, user counts, or speed claims without asking the owner for evidence. If a claim cannot be supported, remove the number and state what was built.
 - **Tools page:** deferred. Do not build a tools page. Open-source repositories appear in the Open Source section on the home hub and in the Open Source section on `/portfolio`.
 - **Languages:** only `en.json` exists. The language switcher uses Google Translate. Do not claim six hand-maintained translations or six dictionary files.
 - **Work page:** the `outcome` field exists in `en.json` but the Work cards do not render it today. Keep it truthful anyway in case it is surfaced later.
@@ -68,6 +68,7 @@ Do not use these unless there is a literal, technical reason:
 | Home hub destinations and descriptions | `src/lib/apps.ts` |
 | Home hub hero heading and description | `src/components/sections/hub-hero.tsx` |
 | Home hub open-source section | `src/components/sections/hub-open-source.tsx` (reuses `dictionary.github`) |
+| Open-source project detail copy | `src/lib/open-source.ts` |
 | Home hub background metrics and text | `src/components/sections/hub-proof.tsx` |
 | Chatbot system prompt and scope rules | `src/ai/flows/chatbot-flow.ts` |
 | Portfolio page metadata | `src/app/portfolio/page.tsx` |
@@ -104,9 +105,11 @@ Do not use these unless there is a literal, technical reason:
 
 ### Open Source
 - List real repositories with accurate descriptions and URLs.
-- Current five: USBMode, LazyScreenRecorder, DisplayControl, Ingall Firewall, Portfolio.
+- Current four: USBMode, LazyScreenRecorder, DisplayControl, Ingall Firewall.
 - Mark Ingall as in progress inside its description.
-- The home hub shows the four tools and links to the GitHub profile. `/portfolio` shows all five repositories.
+- Do not list the portfolio repository itself in the Open Source section.
+- The home hub and `/portfolio` both show the four tools. The home hub also links to the GitHub profile.
+- Each tool links to its project page under `/projects/[slug]` and to its GitHub repository.
 
 ### Tech Stack
 - Group by purpose, not by hype. Six groups: Frontend, Backend & Data, AI & Automation, Desktop & Systems, Security & Infrastructure, Web3 & Blockchain.
@@ -128,7 +131,7 @@ Do not use these unless there is a literal, technical reason:
 - Headline: "Build AI tools that do the work." is current. Keep it or make it plainer, never bigger.
 - Description mentions live apps and what is on the way.
 - Explore cards: Idea Board and SiteStories are live; Tools and Learn are planned. Keep their status accurate.
-- Open Source section uses the `github` dictionary entries for USBMode, LazyScreenRecorder, DisplayControl, and Ingall Firewall, plus a link to the GitHub profile. The Portfolio repo stays on `/portfolio`.
+- Open Source section uses the `github` dictionary entries for USBMode, LazyScreenRecorder, DisplayControl, and Ingall Firewall, plus a link to the GitHub profile. Do not include the portfolio repository in the list.
 - Tools page is deferred. Do not build a separate tools page.
 
 ### Metadata and SEO
