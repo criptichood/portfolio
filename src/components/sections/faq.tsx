@@ -17,7 +17,7 @@ export function FAQ({ dictionary }: { dictionary: Dictionary["faq"] }) {
   const faqItems: FaqItem[] = dictionary.items;
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-surface-container-low">
+    <section id="faq" className="py-20 md:py-32 bg-surface-container-low scroll-mt-20">
       <FadeIn className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="font-headline-xl text-headline-xl text-on-surface">{dictionary.title}</h2>

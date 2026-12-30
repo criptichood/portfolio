@@ -70,7 +70,7 @@ export const Footer = () => {
                   key={name}
                   href={url}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label={name}
                   title={name}
                   className="text-on-surface-variant hover:text-primary transition-colors"

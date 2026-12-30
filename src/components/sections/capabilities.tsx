@@ -16,7 +16,7 @@ export function Capabilities({ dictionary }: { dictionary: Dictionary["capabilit
   const items = dictionary.items;
 
   return (
-    <section id="capabilities" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32">
+    <section id="capabilities" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32 scroll-mt-20">
       <motion.header
         className="text-center mb-16 lg:mb-20"
         initial={{ opacity: 0, y: 20 }}

@@ -8,7 +8,7 @@ export function TechStack({ dictionary }: { dictionary: Dictionary["techStack"] 
   const groups = dictionary.groups;
 
   return (
-    <section id="tech-stack" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32">
+    <section id="tech-stack" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-32 scroll-mt-20">
       <motion.header
         className="text-center mb-16 lg:mb-20"
         initial={{ opacity: 0, y: 20 }}

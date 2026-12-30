@@ -11,6 +11,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/work/ai-construction-takeoff',
+        destination: '/work/ibuild3',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

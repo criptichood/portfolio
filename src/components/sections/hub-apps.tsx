@@ -156,7 +156,7 @@ export const HubApps = () => {
   const totalCount = HUB_DESTINATIONS.length;
 
   return (
-    <section id="explore" className="py-16 md:py-24 bg-surface-container-low/40">
+    <section id="explore" className="py-16 md:py-24 bg-surface-container-low/40 scroll-mt-20">
       <div className="container mx-auto max-w-6xl px-4 md:px-6 space-y-8">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between border-b border-outline-variant/60 pb-5">
           <h2 className="font-headline-xl text-headline-md md:text-headline-xl text-on-surface">

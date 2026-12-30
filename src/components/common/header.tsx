@@ -75,11 +75,12 @@ export const Header = ({ dictionary }: HeaderProps) => {
           <BrandMark className="h-7 w-7" />
           {BRAND_NAME}
         </Link>
-        <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 text-sm font-medium">
           {navItems.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={link.isActive ? "page" : undefined}
               className={cn(
                 "relative rounded-full px-3.5 py-2 transition-colors",
                 link.isActive
@@ -124,11 +125,12 @@ export const Header = ({ dictionary }: HeaderProps) => {
                     <BrandMark className="h-7 w-7" />
                     {BRAND_NAME}
                   </Link>
-                  <nav className="flex flex-col gap-2 text-lg">
+                  <nav aria-label="Mobile" className="flex flex-col gap-2 text-lg">
                     {navItems.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
+                        aria-current={link.isActive ? "page" : undefined}
                         className={cn(
                           "rounded-lg px-3 py-2.5 transition-colors",
                           link.isActive

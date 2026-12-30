@@ -8,7 +8,7 @@ export function Roles({ dictionary }: { dictionary: Dictionary["roles"] }) {
   const items = dictionary.items;
 
   return (
-    <section id="roles" className="w-full max-w-7xl mx-auto px-4 md:px-6 pb-4 lg:pb-8">
+    <section id="roles" className="w-full max-w-7xl mx-auto px-4 md:px-6 pb-4 lg:pb-8 scroll-mt-20">
       <motion.header
         className="text-center mb-10 lg:mb-12"
         initial={{ opacity: 0, y: 20 }}

@@ -4,13 +4,13 @@
     {
       "id": "profile-picture",
       "description": "Profile picture of criptichood",
-      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/v1757885748/m3_q3yrqs.png",
+      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/c_limit,w_900,q_auto,f_auto/v1757885748/m3_q3yrqs.png",
       "imageHint": "professional portrait"
     },
     {
       "id": "project-ai-construction-takeoff",
       "description": "Thumbnail for the AI Construction and Takeoff Platform project",
-      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/v1757888451/MSaga_nvfo7a.png",
+      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/c_limit,w_800,q_auto,f_auto/v1757888451/MSaga_nvfo7a.png",
       "imageHint": "construction AI platform"
     },
     {
@@ -22,7 +22,7 @@
     {
       "id": "project-company-website",
       "description": "Thumbnail for company website deployment project",
-      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/v1757888451/MSaga_nvfo7a.png",
+      "imageUrl": "https://res.cloudinary.com/dlbcsvcys/image/upload/c_limit,w_800,q_auto,f_auto/v1757888451/MSaga_nvfo7a.png",
       "imageHint": "corporate website"
     },
     {
@@ -34,13 +34,13 @@
     {
       "id": "project-growency",
       "description": "Live preview of GrowencyAI, a 24/7 AI team workspace for service businesses",
-      "imageUrl": "https://res.cloudinary.com/dwszp4w8i/image/upload/v1786658522/Screenshot_2026-08-13_230039_jxiae2.png",
+      "imageUrl": "https://res.cloudinary.com/dwszp4w8i/image/upload/c_limit,w_800,q_auto,f_auto/v1786658522/Screenshot_2026-08-13_230039_jxiae2.png",
       "imageHint": "ai team workspace"
     },
     {
       "id": "project-ibuild3",
       "description": "Live preview of the iBuild3 construction platform app",
-      "imageUrl": "https://res.cloudinary.com/dwszp4w8i/image/upload/v1786658563/Screenshot_2026-08-13_230132_tkbikb.png",
+      "imageUrl": "https://res.cloudinary.com/dwszp4w8i/image/upload/c_limit,w_800,q_auto,f_auto/v1786658563/Screenshot_2026-08-13_230132_tkbikb.png",
       "imageHint": "construction software"
     },
     {

@@ -54,7 +54,7 @@ export function Contact({ dictionary }: { dictionary: Dictionary["contact"] }) {
   }
 
   return (
-    <section id="contact" className="py-20 md:py-32">
+    <section id="contact" className="py-20 md:py-32 scroll-mt-20">
       <FadeIn className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="font-headline-xl text-headline-xl text-on-surface">{dictionary.title}</h2>

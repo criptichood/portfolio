@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/common/header";
 import { Footer } from "@/components/common/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { ScrollToTop } from "@/components/common/scroll-to-top";
 import { ChatbotWidget } from "@/components/chatbot/chatbot-widget";
 import { getDictionary } from "@/lib/dictionaries";
@@ -107,12 +108,31 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
+              "@id": `${SITE_URL}/#person`,
               name: BRAND_NAME,
+              alternateName: "Emmanuel Galadima",
               jobTitle: "Software Engineer, Applied AI",
-              description: "Software engineer building practical AI and web tools for everyday work.",
+              description:
+                "Software engineer building practical AI and web tools for everyday work.",
               url: SITE_URL,
               image: OG_IMAGE.url,
               email: CONTACT_EMAIL,
+              worksFor: [
+                {
+                  "@type": "Organization",
+                  name: "GrowencyAI",
+                  url: "https://growency.ai/",
+                },
+                {
+                  "@type": "Organization",
+                  name: "iBuild3",
+                  url: "https://app.ibuild3.com/",
+                },
+              ],
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "Kebbi State University of Science and Technology, Aliero",
+              },
               knowsAbout: [
                 "Software engineering",
                 "Applied AI",
@@ -132,6 +152,22 @@ export default async function RootLayout({
             }),
           }}
         />
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: BRAND_NAME,
+              description:
+                "Software engineer building practical AI and web tools.",
+              publisher: { "@id": `${SITE_URL}/#person` },
+            }),
+          }}
+        />
       </head>
       <body className="font-body antialiased">
         <ThemeProvider
@@ -139,14 +175,24 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header dictionary={dictionary.nav} />
-          <main className="overflow-x-hidden">{children}</main>
-          <Footer />
-          <Toaster />
-          <div className="fixed bottom-20 end-3 sm:bottom-24 sm:end-4 z-40">
-            <ScrollToTop />
-          </div>
-          <ChatbotWidget dictionary={dictionary.chatbot} />
+          <MotionProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-primary-container focus:px-4 focus:py-2 focus:text-sm focus:text-on-primary-container"
+            >
+              Skip to content
+            </a>
+            <Header dictionary={dictionary.nav} />
+            <main id="main-content" className="overflow-x-hidden">
+              {children}
+            </main>
+            <Footer />
+            <Toaster />
+            <div className="fixed bottom-20 end-3 sm:bottom-24 sm:end-4 z-40">
+              <ScrollToTop />
+            </div>
+            <ChatbotWidget dictionary={dictionary.chatbot} />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

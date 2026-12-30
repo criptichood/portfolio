@@ -4,7 +4,7 @@ import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
 const PROOF_METRICS = [
   { index: "01", value: "2", label: "Live products: GrowencyAI and iBuild3" },
-  { index: "02", value: "5", label: "Public open-source repositories" },
+  { index: "02", value: "4", label: "Public open-source repositories" },
   {
     index: "03",
     value: "3",

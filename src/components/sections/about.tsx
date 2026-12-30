@@ -17,7 +17,7 @@ export function About({ dictionary }: { dictionary: Dictionary["about"] }) {
   const profileImage = PlaceHolderImages.find((img) => img.id === "profile-picture");
 
   return (
-    <section id="about" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-28 flex items-center justify-center">
+    <section id="about" className="w-full max-w-7xl mx-auto px-4 md:px-6 py-20 lg:py-28 flex items-center justify-center scroll-mt-20">
       <div className="w-full flex flex-col lg:flex-row gap-6 lg:gap-16 items-center">
         {/* Left Column: Visual */}
         <div className="w-full lg:w-[40%] relative">

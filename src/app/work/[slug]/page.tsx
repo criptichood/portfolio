@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import { JsonLd } from "@/components/common/json-ld";
 import { GithubIcon } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,7 +12,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { getDictionary } from "@/lib/dictionaries";
-import { OG_IMAGE, siteUrl } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 import type { Dictionary } from "@/types/dictionary";
 
 type CaseStudyKey = keyof Dictionary["caseStudies"];
@@ -25,26 +27,26 @@ export async function generateMetadata(props: {
   const { slug } = await props.params;
   const dictionary = getDictionary();
   const caseStudy = dictionary.caseStudies?.[slug as CaseStudyKey];
-  const title = caseStudy?.title ?? "Work";
+  const pageTitle = caseStudy
+    ? `${caseStudy.title} Case Study | Emmanuel Galadima`
+    : "Work | Emmanuel Galadima";
   const description = caseStudy?.summary ?? dictionary.metadata.description;
   const canonical = siteUrl(`/work/${slug}`);
 
   return {
-    title,
+    title: { absolute: pageTitle },
     description,
     alternates: { canonical },
     openGraph: {
       type: "article",
       url: canonical,
-      title,
+      title: pageTitle,
       description,
-      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: pageTitle,
       description,
-      images: [OG_IMAGE.url],
     },
   };
 }
@@ -59,27 +61,38 @@ export default async function CaseStudyPage(props: {
   const caseStudy = dictionary.caseStudies?.[slug as CaseStudyKey];
 
   if (!project || !caseStudy) {
-    return (
-      <main className="container mx-auto px-4 md:px-6 py-32 text-center">
-        <h1 className="text-3xl font-bold font-headline mb-4">
-          Case study not found
-        </h1>
-        <Button asChild variant="outline">
-          <Link href="/portfolio#work">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            {dictionary.caseStudies?.[
-              Object.keys(dictionary.caseStudies)[0] as CaseStudyKey
-            ]?.backToWork ?? "Back to Work"}
-          </Link>
-        </Button>
-      </main>
-    );
+    notFound();
   }
 
   const sections = Object.values(caseStudy.sections);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteUrl("/"),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Portfolio",
+        item: siteUrl("/portfolio"),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: caseStudy.title,
+        item: siteUrl(`/work/${slug}`),
+      },
+    ],
+  };
 
   return (
     <main className="py-24 md:py-32">
+      <JsonLd data={breadcrumbSchema} />
       <div className="container mx-auto px-4 md:px-6 max-w-4xl">
         <div className="mb-12">
           <Button asChild variant="ghost" className="mb-6">
