@@ -55,7 +55,7 @@ const TERMINAL_LINES: TermToken[][] = [
     { text: "    model: " },
     { text: "google", cls: "token-function" },
     { text: "(" },
-    { text: '"gemini-3.5-flash-lite"', cls: "token-string" },
+    { text: '"gemini-4-neon"', cls: "token-string" },
     { text: ")" },
   ],
   [
@@ -94,9 +94,11 @@ export const Hero = ({ dictionary }: { dictionary: Dictionary["hero"] }) => {
               {dictionary.titleLine1} <br />
               <span className="text-primary">{dictionary.titleLine2}</span>
             </h1>
-            <p className="animate-fade-up delay-200 font-body-lg text-body-lg text-on-surface-variant max-w-[52ch] mb-10">
-              {dictionary.description}
-            </p>
+            <figure className="animate-fade-up delay-200 max-w-[48ch] border-l-2 border-primary/50 pl-4 mb-10">
+              <blockquote className="text-base sm:text-body-lg leading-relaxed text-on-surface-variant italic">
+                &quot;{dictionary.quote}&quot;
+              </blockquote>
+            </figure>
             {/* CTAs */}
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center gap-4 mb-12">
               <Link
