@@ -97,7 +97,7 @@ npm run cf:preview
 
 ## Editing content and copy
 
-All user-facing copy must follow `WRITING_GUIDE.md`. It covers identity, tone, banned words, factual limits, and the file map. Read it before changing text, metadata, or the chatbot prompt.
+Keep user-facing copy plain, factual, and consistent with the current site copy.
 
 - Portfolio copy, FAQ, project cards, case study, and footer: `src/lib/dictionaries/en.json`.
 - Home hub cards: `src/lib/apps.ts`.

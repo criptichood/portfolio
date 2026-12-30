@@ -4,7 +4,7 @@ Date: 2026-12-30
 Repo: https://github.com/criptichood/portfolio (cloned into `Documents/Projects/portfolio`)
 Branch status: `main` and `dev` were both at `a25c462` when this pass started.
 
-This file is the handoff for the next session. Read `WRITING_GUIDE.md` first. This brief lists what changed in the copy pass, what is still unverified, and what to check visually.
+This file is the handoff for the next session. It lists what changed in the copy pass, what is still unverified, and what to check visually.
 
 ## What changed in this pass
 
@@ -40,12 +40,12 @@ This file is the handoff for the next session. Read `WRITING_GUIDE.md` first. Th
 - `README.md`: rewritten for accuracy. Removed claims about six hand-maintained dictionaries, corrected the i18n description to Google Translate, updated identity, added security notes.
 - `docs/portfolio-upgrade-plan.md`: banner added marking it as historical and warning that its old identity is outdated.
 - `docs/blueprint.md`: banner added marking it as the early blueprint.
-- `AGENTS.md`: appended a short pointer to `WRITING_GUIDE.md`.
+- `AGENTS.md`: appended short copy rules.
 
 ## Verification done
 
 - `src/lib/dictionaries/en.json` parsed as valid JSON.
-- No em dashes remain in edited source files (`en.json`, `apps.ts`, `hub-hero.tsx`, `hub-proof.tsx`, `layout.tsx`, `site.ts`, `manifest.ts`, `data.ts`, `chatbot-flow.ts`, `README.md`, `WRITING_GUIDE.md`, this brief).
+- No em dashes remain in edited source files (`en.json`, `apps.ts`, `hub-hero.tsx`, `hub-proof.tsx`, `layout.tsx`, `site.ts`, `manifest.ts`, `data.ts`, `chatbot-flow.ts`, `README.md`, this brief).
 - No finance or financing claims remain in the site copy.
 - No Solidity mentions remain in the site copy.
 

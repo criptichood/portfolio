@@ -1,6 +1,6 @@
 # Portfolio Upgrade Plan — criptichood.com
 
-> **Status: historical planning document.** The identity and copy decisions below are outdated. The current identity is "Software Engineer · Applied AI", and all copy follows `WRITING_GUIDE.md`. Do not reintroduce "AI Full-Stack Software Engineer", em dashes, or unverified metrics.
+> **Status: historical planning document.** The identity and copy decisions below are outdated. The current identity is "Software Engineer · Applied AI", and current copy lives in `src/lib/dictionaries/en.json` and the hub components. Do not reintroduce "AI Full-Stack Software Engineer", em dashes, or unverified metrics.
 
 ## Strategic Direction
 

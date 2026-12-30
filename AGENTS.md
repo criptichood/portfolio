@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Copy and content rules
 
-Read `WRITING_GUIDE.md` before editing any user-facing text, dictionary entries, metadata, or chatbot copy. It is the source of truth for identity, tone, factual limits, and banned phrases. Short version: identity is `Software Engineer · Applied AI`; plain minimal wording; no em dashes; no finance claims for iBuild3; Solidity is not listed as a current language; the tools page is deferred. `docs/portfolio-copy-brief.md` holds the current handoff notes.
+Keep user-facing copy plain, minimal, and factual. Identity is `Software Engineer · Applied AI`. Avoid em dashes, do not claim financing for iBuild3, and do not list Solidity as a current language. The tools page is deferred. `docs/portfolio-copy-brief.md` holds the current handoff notes.
