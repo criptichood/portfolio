@@ -52,7 +52,7 @@ Do not use these unless there is a literal, technical reason:
 - **Ingall Firewall:** in progress. Do not describe it as a finished, shipped firewall. Per-app blocking on macOS depends on a paid Apple Network Extension entitlement and is paused; Linux and Windows backends are implemented but not yet verified on real machines.
 - **USBMode and LazyScreenRecorder:** use descriptions grounded in their READMEs. LazyScreenRecorder has no AI features; do not imply that it does.
 - **Metrics:** the site currently shows "5+ years", "40+ projects", and "12+ languages and tools". These came from the owner. Do not add new numbers, percentages, user counts, or speed claims without asking the owner for evidence. If a claim cannot be supported, remove the number and state what was built.
-- **Tools page:** deferred. Do not build a tools page or list LazyScreenRecorder, USBMode, or Ingall on the home hub until the owner decides. They appear in the Open Source section on `/portfolio` instead.
+- **Tools page:** deferred. Do not build a tools page. Open-source repositories appear in the Open Source section on the home hub and in the Open Source section on `/portfolio`.
 - **Languages:** only `en.json` exists. The language switcher uses Google Translate. Do not claim six hand-maintained translations or six dictionary files.
 - **Work page:** the `outcome` field exists in `en.json` but the Work cards do not render it today. Keep it truthful anyway in case it is surfaced later.
 
@@ -67,6 +67,7 @@ Do not use these unless there is a literal, technical reason:
 | Portfolio copy: hero, about, roles, capabilities, work, case study, tech stack, GitHub section, FAQ, contact, footer, chatbot UI strings | `src/lib/dictionaries/en.json` |
 | Home hub destinations and descriptions | `src/lib/apps.ts` |
 | Home hub hero heading and description | `src/components/sections/hub-hero.tsx` |
+| Home hub open-source section | `src/components/sections/hub-open-source.tsx` (reuses `dictionary.github`) |
 | Home hub background metrics and text | `src/components/sections/hub-proof.tsx` |
 | Chatbot system prompt and scope rules | `src/ai/flows/chatbot-flow.ts` |
 | Portfolio page metadata | `src/app/portfolio/page.tsx` |
@@ -78,7 +79,7 @@ Do not use these unless there is a literal, technical reason:
 ### Hero
 - Eyebrow is the identity label: `Software Engineer · Applied AI`.
 - Headline should say what he builds and for whom, in plain words. No "next generation" or "intelligent software".
-- Description names the current roles and the kinds of work. Keep it to two or three sentences.
+- Description names the kinds of work. Company roles belong in About, so do not repeat GrowencyAI or iBuild3 in the hero. Keep it to two sentences.
 
 ### About
 - Short biography in first person. Cover GrowencyAI, iBuild3, OpenRating, and the work range (full-stack web, applied AI, desktop software).
@@ -91,9 +92,10 @@ Do not use these unless there is a literal, technical reason:
 
 ### Selected Work
 - Cards show title, role, description, capability tags, and stack.
+- Selected Work covers GrowencyAI and iBuild3. Open-source repositories stay in the Open Source section, not here.
 - Descriptions explain what the product does in plain language. Avoid "flagship" and "production-grade".
 - iBuild3 must not mention finance.
-- Keep live links only when a real page exists.
+- Keep live links only when a real page exists. iBuild3 links to `/work/ibuild3`.
 
 ### Case study
 - Structure: Problem, Approach, Architecture & Engineering, Stack, Outcome, What I'd Do Next.
@@ -104,6 +106,7 @@ Do not use these unless there is a literal, technical reason:
 - List real repositories with accurate descriptions and URLs.
 - Current four: USBMode, LazyScreenRecorder, Ingall Firewall, Portfolio.
 - Mark Ingall as in progress inside its description.
+- The home hub shows the three tools and links to the GitHub profile. `/portfolio` shows all four repositories.
 
 ### Tech Stack
 - Group by purpose, not by hype. Six groups: Frontend, Backend & Data, AI & Automation, Desktop & Systems, Security & Infrastructure, Web3 & Blockchain.
@@ -125,7 +128,8 @@ Do not use these unless there is a literal, technical reason:
 - Headline: "Build AI tools that do the work." is current. Keep it or make it plainer, never bigger.
 - Description mentions live apps and what is on the way.
 - Explore cards: Idea Board and SiteStories are live; Tools and Learn are planned. Keep their status accurate.
-- Tools page is deferred. Do not add entries for LazyScreenRecorder, USBMode, or Ingall to the hub.
+- Open Source section uses the `github` dictionary entries for USBMode, LazyScreenRecorder, and Ingall Firewall, plus a link to the GitHub profile. The Portfolio repo stays on `/portfolio`.
+- Tools page is deferred. Do not build a separate tools page.
 
 ### Metadata and SEO
 - Title: `criptichood | Software engineer building practical AI tools` or similar.

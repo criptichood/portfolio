@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: siteUrl("/work/ai-construction-takeoff"),
+      url: siteUrl("/work/ibuild3"),
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,

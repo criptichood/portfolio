@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardHeader,
@@ -17,7 +16,7 @@ import type { Dictionary } from "@/types/dictionary";
 type CaseStudyKey = keyof Dictionary["caseStudies"];
 
 export function generateStaticParams() {
-  return [{ slug: "ai-construction-takeoff" }];
+  return [{ slug: "ibuild3" }];
 }
 
 export async function generateMetadata(props: {
@@ -102,9 +101,12 @@ export default async function CaseStudyPage(props: {
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
             {project.capabilities?.map((cap: string) => (
-              <Badge key={cap} variant="secondary">
+              <span
+                key={cap}
+                className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"
+              >
                 {cap}
-              </Badge>
+              </span>
             ))}
           </div>
           <div className="flex items-center gap-4 mb-8">

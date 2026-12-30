@@ -6,9 +6,9 @@ The site was built iteratively with the help of an AI coding partner.
 
 ## What is here
 
-- **Home hub (`/`)**: live apps (Idea Board, SiteStories), a roadmap for planned tools and guides, and a short background section.
+- **Home hub (`/`)**: live apps (Idea Board, SiteStories), a roadmap for planned tools and guides, an open-source section, and a short background section.
 - **Portfolio (`/portfolio`)**: hero, about, roles, capabilities, selected work, open-source repos, tech stack, FAQ, and contact form.
-- **Case study (`/work/ai-construction-takeoff`)**: a deeper look at the AI-assisted blueprint takeoff work.
+- **Case study (`/work/ibuild3`)**: a deeper look at the AI-assisted blueprint takeoff work.
 - **AI assistant**: a chat widget powered by Google Gemini through the Vercel AI SDK. It answers questions using the portfolio content and redirects off-topic questions.
 - **Contact form**: name, email, and message fields with Zod validation, IP-based rate limiting, and Supabase persistence.
 - **Translation**: a language switcher backed by Google Translate. The source content itself lives in English only.
@@ -101,7 +101,7 @@ All user-facing copy must follow `WRITING_GUIDE.md`. It covers identity, tone, b
 
 - Portfolio copy, FAQ, project cards, case study, and footer: `src/lib/dictionaries/en.json`.
 - Home hub cards: `src/lib/apps.ts`.
-- Home hub hero and background copy: `src/components/sections/hub-hero.tsx` and `src/components/sections/hub-proof.tsx`.
+- Home hub hero, open-source, and background copy: `src/components/sections/hub-hero.tsx`, `src/components/sections/hub-open-source.tsx`, and `src/components/sections/hub-proof.tsx`.
 - Metadata, JSON-LD, and social links: `src/app/layout.tsx`, `src/lib/site.ts`, `src/lib/data.ts`.
 - Chatbot prompt: `src/ai/flows/chatbot-flow.ts`.
 - Styling and theme tokens: `src/app/globals.css`.

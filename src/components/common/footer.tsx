@@ -16,6 +16,7 @@ export const Footer = () => {
   const quickLinks = [
     { href: "/", label: dictionary.nav.home },
     { href: "/#explore", label: "Explore" },
+    { href: "/#open-source", label: dictionary.nav.openSource },
     { href: "/portfolio", label: "Portfolio" },
     { href: "/portfolio#contact", label: dictionary.nav.getInTouch },
   ];

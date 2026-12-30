@@ -9,13 +9,14 @@
     "capabilities": "Capabilities",
     "work": "Work",
     "github": "GitHub",
+    "openSource": "Open Source",
     "getInTouch": "Get in touch"
   },
   "hero": {
     "eyebrow": "Software Engineer · Applied AI",
     "titleLine1": "Software engineer building",
     "titleLine2": "practical AI tools.",
-    "description": "I work across full-stack web, applied AI, and desktop software. I co-founded GrowencyAI, led initial app development for iBuild3, and build open-source tools for macOS, Windows, and Linux.",
+    "description": "I work across full-stack web, applied AI, and desktop software. I build AI tools, web apps, and desktop utilities, and share open-source work on GitHub.",
     "badgesTitle": "Capabilities",
     "badges": [
       "Software Engineering",
@@ -153,7 +154,7 @@
   },
   "work": {
     "title": "Selected Work",
-    "description": "Projects I've worked on, with the role and stack behind each one.",
+    "description": "Products I've worked on, with the role and stack behind each one. Open source tools are listed below.",
     "projectsData": [
       {
         "id": "growency",
@@ -193,88 +194,9 @@
           "PostgreSQL",
           "Gemini"
         ],
-        "caseStudy": false,
+        "caseStudy": true,
         "githubUrl": "",
         "liveUrl": "https://app.ibuild3.com/"
-      },
-      {
-        "id": "ai-construction-takeoff",
-        "title": "AI Construction & Takeoff Platform",
-        "role": "Full-stack and AI engineering",
-        "description": "An AI-assisted takeoff tool for construction plans. It reads blueprints and PDFs and turns them into structured quantities for review.",
-        "outcome": "Multimodal document processing, a PostgreSQL data model, an export pipeline, and an interface for reviewing takeoff items.",
-        "capabilities": [
-          "Applied AI",
-          "Software Engineering",
-          "Product Engineering"
-        ],
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "Gemini",
-          "PostgreSQL",
-          "AI Agents"
-        ],
-        "caseStudy": false,
-        "githubUrl": "https://github.com/criptichood",
-        "liveUrl": ""
-      },
-      {
-        "id": "scrib-syntax",
-        "title": "ScribSyntax",
-        "role": "AI application engineering",
-        "description": "An AI studio for audiovisual narratives. It turns prompts and scripts into multimedia content.",
-        "outcome": "A media generation pipeline with an interactive editing interface.",
-        "capabilities": [
-          "Applied AI",
-          "Software Engineering"
-        ],
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "AI APIs"
-        ],
-        "caseStudy": false,
-        "githubUrl": "https://github.com/criptichood",
-        "liveUrl": "https://scrib-syntax.vercel.app/"
-      },
-      {
-        "id": "company-website",
-        "title": "Corporate Website",
-        "role": "Full-stack engineering",
-        "description": "A corporate website designed, built, and deployed for a business client.",
-        "outcome": "A live site that gives the client a clear, professional web presence.",
-        "capabilities": [
-          "Software Engineering",
-          "Product Engineering"
-        ],
-        "stack": [
-          "Next.js",
-          "Deployment",
-          "Performance"
-        ],
-        "caseStudy": false,
-        "githubUrl": "",
-        "liveUrl": ""
-      },
-      {
-        "id": "personalized-website",
-        "title": "Custom Business Website",
-        "role": "Full-stack engineering",
-        "description": "A custom website built around a business client's branding and needs.",
-        "outcome": "A branded, responsive site built to the client's requirements.",
-        "capabilities": [
-          "Software Engineering",
-          "Product Engineering"
-        ],
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "UI"
-        ],
-        "caseStudy": false,
-        "githubUrl": "",
-        "liveUrl": "https://maryams-touch-client.vercel.app/"
       }
     ],
     "viewCaseStudy": "View case study",
@@ -282,10 +204,10 @@
     "viewMore": "View more on GitHub"
   },
   "caseStudies": {
-    "ai-construction-takeoff": {
-      "title": "AI Construction & Takeoff Platform",
-      "role": "Full-stack and AI engineering",
-      "summary": "An AI-assisted takeoff tool that reads construction blueprints and PDFs and turns them into structured quantities for review.",
+    "ibuild3": {
+      "title": "iBuild3",
+      "role": "Lead Developer, App",
+      "summary": "An AI-assisted takeoff and construction management platform for contractors, clients, and project teams.",
       "sections": {
         "problem": {
           "title": "The Problem",

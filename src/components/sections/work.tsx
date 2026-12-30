@@ -1,4 +1,5 @@
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/lib/data";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -45,6 +46,15 @@ export const Work = ({ dictionary }: { dictionary: Dictionary["work"] }) => {
                   )}
                 </CardContent>
                 <CardFooter className="flex flex-wrap items-center justify-end gap-4 py-4">
+                  {project.caseStudy && (
+                    <Link
+                      href={`/work/${project.id}`}
+                      className="mr-auto flex items-center gap-1.5 text-sm hover:text-primary transition-colors"
+                    >
+                      {dictionary.viewCaseStudy}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )}
                   {project.githubUrl && (
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:text-primary transition-colors">
                       <GithubIcon className="h-4 w-4" />

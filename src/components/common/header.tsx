@@ -31,6 +31,9 @@ export const Header = ({ dictionary }: HeaderProps) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const onPortfolio =
+    pathname?.startsWith("/portfolio") || pathname?.startsWith("/work");
+
   const navItems = [
     {
       href: "/",
@@ -43,12 +46,14 @@ export const Header = ({ dictionary }: HeaderProps) => {
       isActive: false,
     },
     {
+      href: onPortfolio ? "/portfolio#github" : "/#open-source",
+      label: dictionary.openSource,
+      isActive: false,
+    },
+    {
       href: "/portfolio",
       label: "Portfolio",
-      isActive:
-        pathname?.startsWith("/portfolio") ||
-        pathname?.startsWith("/work") ||
-        false,
+      isActive: onPortfolio || false,
     },
   ];
 

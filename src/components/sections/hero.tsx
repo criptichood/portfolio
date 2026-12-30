@@ -108,7 +108,7 @@ const TERMINAL_LINES: TermToken[][] = [
 
 export const Hero = ({ dictionary }: { dictionary: Dictionary["hero"] }) => {
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center overflow-hidden border-b border-outline-variant/50">
       {/* Background Decorative Gradient */}
       <div className="fixed top-0 right-0 w-[800px] h-[800px] bg-primary opacity-5 rounded-full blur-[120px] pointer-events-none -z-10 translate-x-1/3 -translate-y-1/3" />
 
