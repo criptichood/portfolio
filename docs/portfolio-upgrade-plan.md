@@ -1,5 +1,7 @@
 # Portfolio Upgrade Plan — criptichood.com
 
+> **Status: historical planning document.** The identity and copy decisions below are outdated. The current identity is "Software Engineer · Applied AI", and all copy follows `WRITING_GUIDE.md`. Do not reintroduce "AI Full-Stack Software Engineer", em dashes, or unverified metrics.
+
 ## Strategic Direction
 
 Based on the co-worker analysis, this upgrade shifts the portfolio from a **freelance web-development agency** framing ("Websites → WebApp upgrades → System maintenance → Consulting → Blockchain consulting") to an **engineering portfolio** that demonstrates what kind of engineer you are and the level of systems you can build.

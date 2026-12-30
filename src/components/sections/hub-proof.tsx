@@ -3,12 +3,12 @@ import { ArrowRight, Mail } from "lucide-react";
 import { PendingLinkIcon } from "@/components/common/pending-link-icon";
 
 const PROOF_METRICS = [
-  { index: "01", value: "5+", label: "Years shipping production software" },
-  { index: "02", value: "40+", label: "Projects & systems delivered" },
+  { index: "01", value: "5+", label: "Years building software" },
+  { index: "02", value: "40+", label: "Projects shipped" },
   {
     index: "03",
     value: "GrowencyAI · iBuild3",
-    label: "Co-founder & lead engineering roles",
+    label: "Co-founder and lead developer roles",
   },
 ];
 
@@ -20,15 +20,14 @@ export const HubProof = () => {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <p className="font-label-mono text-label-mono text-primary uppercase tracking-widest">
-                Proof of Work
+                Background
               </p>
               <h2 className="font-headline-md text-headline-md md:font-headline-xl md:text-headline-xl text-on-surface">
-                Want the engineering track record?
+                More about my engineering work
               </h2>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-[56ch]">
-                The full portfolio covers client systems, AI agent workflows,
-                multimodal document pipelines, security-minded architecture, and
-                how to reach me for custom builds.
+                The portfolio covers my experience, selected projects,
+                open-source work, and how to get in touch.
               </p>
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                 <Link

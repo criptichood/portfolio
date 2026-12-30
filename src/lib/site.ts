@@ -14,8 +14,10 @@ export const OG_IMAGE = {
 export const SEO_KEYWORDS = [
   "criptichood",
   "Criptic Hood",
+  "Emmanuel Galadima",
+  "software engineer",
+  "applied AI",
   "AI tools",
-  "AI full-stack engineer",
   "Next.js developer",
   "AI engineer",
   "product engineer",

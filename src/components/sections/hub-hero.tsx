@@ -17,8 +17,7 @@ export const HubHero = () => {
             Build AI tools that do the work.
           </h1>
           <p className="font-body-md text-body-md sm:font-body-lg sm:text-body-lg text-on-surface-variant max-w-[52ch]">
-            Focused apps and practical guides built to move real work forward.
-            Open one and get something done.
+            Focused apps for real workflows, with more tools and guides on the way. Open one and get something done.
           </p>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">

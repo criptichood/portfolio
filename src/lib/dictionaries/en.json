@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "criptichood | Build AI tools that do the work",
-    "description": "I design and build software that combines full-stack engineering, AI, and security-minded architecture."
+    "title": "criptichood | Software engineer building practical AI tools",
+    "description": "Emmanuel Galadima is a software engineer and co-founder of GrowencyAI, building practical web, AI, and desktop tools with security-minded architecture."
   },
   "nav": {
     "home": "Home",
@@ -12,77 +12,78 @@
     "getInTouch": "Get in touch"
   },
   "hero": {
-    "eyebrow": "AI Full-Stack Engineer",
-    "titleLine1": "Building the next generation of",
-    "titleLine2": "intelligent software.",
-    "description": "I build scalable AI-driven applications, solid backends, and interfaces people actually enjoy using. Let's turn complex problems into simple, working solutions.",
+    "eyebrow": "Software Engineer · Applied AI",
+    "titleLine1": "Software engineer building",
+    "titleLine2": "practical AI tools.",
+    "description": "I work across full-stack web, applied AI, and desktop software. I co-founded GrowencyAI, led initial app development for iBuild3, and build open-source tools for macOS, Windows, and Linux.",
     "badgesTitle": "Capabilities",
     "badges": [
       "Software Engineering",
-      "AI Engineering",
+      "Applied AI",
       "Product Engineering",
       "Application Security",
-      "Web3 / Blockchain"
+      "Web3 & Blockchain"
     ],
     "stats": [
       {
         "icon": "Clock",
         "value": "5+",
-        "label": "Years Exp"
+        "label": "Years building software"
       },
       {
         "icon": "FolderOpen",
         "value": "40+",
-        "label": "Projects"
+        "label": "Projects shipped"
       },
       {
         "icon": "Code",
         "value": "12+",
-        "label": "Languages"
+        "label": "Languages & tools"
       },
       {
         "icon": "Brain",
-        "value": "LLM",
-        "label": "Specialist"
+        "value": "Applied AI",
+        "label": "Core focus"
       }
     ],
-    "cta1": "View My Work",
-    "cta2": "Contact Me",
+    "cta1": "View selected work",
+    "cta2": "Get in touch",
     "scroll": "Scroll to explore"
   },
   "about": {
-    "title": "About Me",
-    "subtitle": "Engineer first. Security is part of the architecture, not an afterthought.",
-    "description": "I'm Emmanuel Galadima, a software engineer who enjoys building systems where complex logic meets careful design. I'm the co-founder and core developer of GrowencyAI, which helps businesses integrate AI into their workflows, and the lead developer of iBuild3's app in its initial state. I spent two years researching dApps and tools across the TON ecosystem as a researcher at OpenRating. My work spans full-stack development, AI applications, and product engineering, with a background in application security and Web3. I care about things that work well under the hood and still feel good to use.",
+    "title": "About",
+    "subtitle": "I build full-stack software with security treated as part of the architecture.",
+    "description": "I'm Emmanuel Galadima, a software engineer based in Nigeria. I co-founded GrowencyAI, where I build AI apps, CRMs, and automations for service businesses, and I led initial app development for iBuild3, a construction management platform covering blueprint and PDF takeoff, daily logs, and project management. Before that, I spent two years researching TON ecosystem projects at OpenRating. I work across full-stack web, applied AI, and desktop software, and I care about tools that are clear to use and hold up in daily work.",
     "chip": "Based in Nigeria · Remote-friendly",
     "stats": [
       {
         "icon": "Briefcase",
         "value": "5+",
-        "label": "Years Experience"
+        "label": "Years building software"
       },
       {
         "icon": "Rocket",
         "value": "40+",
-        "label": "Projects Shipped"
+        "label": "Projects shipped"
       },
       {
         "icon": "Code",
         "value": "12+",
-        "label": "Languages & Tools"
+        "label": "Languages & tools"
       },
       {
         "icon": "MemoryStick",
-        "value": "AI/Web3",
-        "label": "Core Focus Areas"
+        "value": "Applied AI",
+        "label": "Core focus"
       }
     ],
     "points": [
-      "Full-stack applications: React, Next.js, TypeScript, APIs, databases, complex interfaces",
-      "AI application engineering: AI agents, multimodal systems, LLM integrations, orchestration",
-      "Product engineering: from concept to architecture to implementation to deployment",
-      "Application security: authentication, authorization, security architecture, data protection",
-      "Web3 & blockchain: TON, smart contracts, blockchain applications and research"
+      "Full-stack applications: React, Next.js, TypeScript, APIs, and databases",
+      "Applied AI: LLM integrations, multimodal document processing, AI agents, and MCP tools",
+      "Product engineering: from concept and architecture to implementation and deployment",
+      "Application security: authentication, authorization, Row-Level Security, and threat modeling",
+      "Desktop software: Rust, Go, and Tauri apps for macOS, Windows, and Linux",
+      "Web3 research: TON ecosystem tools, smart contracts, and blockchain applications"
     ]
   },
   "roles": {
@@ -96,7 +97,7 @@
       },
       {
         "company": "iBuild3",
-        "role": "Lead Developer",
+        "role": "Lead Developer, App",
         "url": "https://app.ibuild3.com/",
         "initial": "i"
       },
@@ -110,58 +111,58 @@
   },
   "capabilities": {
     "title": "What I Do",
-    "description": "Engineering work that sits at the edge of AI and complex systems, built to actually ship.",
+    "description": "Software work across web, applied AI, desktop, and security.",
     "items": [
       {
         "icon": "Terminal",
         "title": "Software Engineering",
         "points": [
-          "Full-stack architecture",
-          "Scalable backends (Node/Python)",
-          "Distributed systems"
+          "Full-stack web apps",
+          "Backend APIs and databases",
+          "Architecture and deployment"
         ]
       },
       {
         "icon": "LayoutGrid",
-        "title": "Product Engineering",
+        "title": "Applied AI",
         "points": [
-          "Rapid prototyping",
-          "AI/LLM integration",
-          "UX-driven development"
+          "LLM integrations",
+          "AI agents and MCP tools",
+          "Multimodal document processing"
         ]
       },
       {
         "icon": "Shield",
         "title": "Application Security",
         "points": [
-          "Threat modeling",
-          "Secure SDLC",
-          "Cryptographic implementations"
+          "Authentication and access control",
+          "Row-Level Security and RBAC",
+          "Threat modeling and secure design"
         ]
       },
       {
         "icon": "Layers",
-        "title": "Web3 / Blockchain",
+        "title": "Web3 & Research",
         "points": [
-          "Smart contract dev",
-          "Decentralized protocols",
-          "Tokenomics design"
+          "TON ecosystem research",
+          "Smart contracts",
+          "Blockchain applications"
         ]
       }
     ]
   },
   "work": {
     "title": "Selected Work",
-    "description": "Real systems I've designed, built, and shipped. Proof of the capabilities above.",
+    "description": "Projects I've worked on, with the role and stack behind each one.",
     "projectsData": [
       {
         "id": "growency",
         "title": "GrowencyAI",
         "role": "Co-founder & Core Developer",
-        "description": "GrowencyAI helps service businesses integrate AI into their workflows. We build custom AI-powered applications, websites, CRMs, and chatbots, and help businesses identify features they can automate.",
-        "outcome": "A 24/7 AI team workspace with specialized agents that answer calls, book jobs, chase leads, and handle automation for service businesses.",
+        "description": "GrowencyAI builds AI tools and automations for service businesses. We make AI reception and lead follow-up systems, custom CRMs, and business websites.",
+        "outcome": "AI reception and follow-up tools that answer calls, capture job details, and keep leads moving.",
         "capabilities": [
-          "AI Engineering",
+          "Applied AI",
           "Product Engineering",
           "Software Engineering"
         ],
@@ -178,17 +179,19 @@
       {
         "id": "ibuild3",
         "title": "iBuild3",
-        "role": "Lead Developer",
-        "description": "A construction software platform where I serve as the lead developer of the app in its initial state.",
-        "outcome": "Taking the platform from concept to a working product, owning the core architecture and build.",
+        "role": "Lead Developer, App",
+        "description": "A construction management platform for contractors, clients, and project teams. I led initial app development.",
+        "outcome": "From initial concept to a working app with AI-assisted takeoff, project management, daily logs, and role-based portals.",
         "capabilities": [
           "Software Engineering",
+          "Applied AI",
           "Product Engineering"
         ],
         "stack": [
           "Next.js",
           "TypeScript",
-          "Architecture"
+          "PostgreSQL",
+          "Gemini"
         ],
         "caseStudy": false,
         "githubUrl": "",
@@ -197,11 +200,11 @@
       {
         "id": "ai-construction-takeoff",
         "title": "AI Construction & Takeoff Platform",
-        "role": "Full-stack + AI Engineering",
-        "description": "A flagship AI-powered platform that reads blueprints and PDFs, performs AI-assisted quantity takeoff, and manages construction project workflows.",
-        "outcome": "Multimodal document processing, AI agent orchestration, persistent state, and database architecture in one production system.",
+        "role": "Full-stack and AI engineering",
+        "description": "An AI-assisted takeoff tool for construction plans. It reads blueprints and PDFs and turns them into structured quantities for review.",
+        "outcome": "Multimodal document processing, a PostgreSQL data model, an export pipeline, and an interface for reviewing takeoff items.",
         "capabilities": [
-          "AI Engineering",
+          "Applied AI",
           "Software Engineering",
           "Product Engineering"
         ],
@@ -219,18 +222,17 @@
       {
         "id": "scrib-syntax",
         "title": "ScribSyntax",
-        "role": "AI Application Engineering",
-        "description": "An AI-powered studio for audiovisual narratives. It turns prompts and scripts into polished multimedia content.",
-        "outcome": "AI-driven media generation pipeline with a complex interactive editing interface.",
+        "role": "AI application engineering",
+        "description": "An AI studio for audiovisual narratives. It turns prompts and scripts into multimedia content.",
+        "outcome": "A media generation pipeline with an interactive editing interface.",
         "capabilities": [
-          "AI Engineering",
+          "Applied AI",
           "Software Engineering"
         ],
         "stack": [
           "Next.js",
           "TypeScript",
-          "AI",
-          "API Integration"
+          "AI APIs"
         ],
         "caseStudy": false,
         "githubUrl": "https://github.com/criptichood",
@@ -238,10 +240,10 @@
       },
       {
         "id": "company-website",
-        "title": "Corporate Website & Deployment",
-        "role": "Full-stack Engineering",
-        "description": "A modern, professional corporate website designed and deployed for a business client.",
-        "outcome": "A production deployment that elevated the client's digital presence and operations.",
+        "title": "Corporate Website",
+        "role": "Full-stack engineering",
+        "description": "A corporate website designed, built, and deployed for a business client.",
+        "outcome": "A live site that gives the client a clear, professional web presence.",
         "capabilities": [
           "Software Engineering",
           "Product Engineering"
@@ -257,10 +259,10 @@
       },
       {
         "id": "personalized-website",
-        "title": "Personalized Business Website",
-        "role": "Full-stack Engineering",
-        "description": "A custom website tailored to a business client's specific needs, showcasing branding and functionality.",
-        "outcome": "A branded, functional web presence built around the client's requirements.",
+        "title": "Custom Business Website",
+        "role": "Full-stack engineering",
+        "description": "A custom website built around a business client's branding and needs.",
+        "outcome": "A branded, responsive site built to the client's requirements.",
         "capabilities": [
           "Software Engineering",
           "Product Engineering"
@@ -275,27 +277,27 @@
         "liveUrl": "https://maryams-touch-client.vercel.app/"
       }
     ],
-    "viewCaseStudy": "View Case Study",
-    "visitSite": "Visit Site",
-    "viewMore": "View More on GitHub"
+    "viewCaseStudy": "View case study",
+    "visitSite": "Visit site",
+    "viewMore": "View more on GitHub"
   },
   "caseStudies": {
     "ai-construction-takeoff": {
       "title": "AI Construction & Takeoff Platform",
-      "role": "Full-stack + AI Engineering",
-      "summary": "A production AI platform that reads construction blueprints and PDFs, performs AI-assisted quantity takeoff, and manages project workflows.",
+      "role": "Full-stack and AI engineering",
+      "summary": "An AI-assisted takeoff tool that reads construction blueprints and PDFs and turns them into structured quantities for review.",
       "sections": {
         "problem": {
           "title": "The Problem",
-          "body": "Construction quantity takeoff is manual, slow, and error-prone. Reading blueprints, extracting measurements, and estimating material quantities by hand takes hours and is a bottleneck for project teams."
+          "body": "Quantity takeoff is slow and easy to get wrong. Estimators read PDF plans by hand, pull measurements, and add up material quantities across sheets. It takes hours and mistakes are hard to catch."
         },
         "approach": {
           "title": "The Approach",
-          "body": "I built a system that combines multimodal document processing with AI-assisted takeoff. It reads blueprints and PDFs, extracts quantities with AI, and routes the work through an orchestrated set of agents and workflows."
+          "body": "The system combines multimodal document processing with AI-assisted takeoff. It reads blueprints and PDFs, extracts quantities with Gemini, and routes the work through orchestrated agents and workflows."
         },
         "architecture": {
           "title": "Architecture & Engineering",
-          "body": "A full-stack application with a database-driven architecture for persistent state, an AI agent orchestration layer, an export pipeline, and a complex interactive UI for reviewing and managing takeoff workflows."
+          "body": "A full-stack app with a PostgreSQL data model for persistent state, an AI agent orchestration layer, an export pipeline, and an interactive interface for reviewing and editing takeoff items."
         },
         "stack": {
           "title": "Stack",
@@ -303,11 +305,11 @@
         },
         "outcome": {
           "title": "Outcome",
-          "body": "A flagship product that demonstrates end-to-end engineering. AI integration, data architecture, agent orchestration, and a usable interface all working together as one system."
+          "body": "A working product that brings AI integration, data architecture, agent orchestration, and a review interface together in one system."
         },
         "next": {
           "title": "What I'd Do Next",
-          "body": "Add richer blueprint visualization, deeper integration with project-management tools, and tighter security and authorization controls across teams."
+          "body": "Richer blueprint visualization, deeper integration with project-management tools, and tighter authorization controls across teams."
         }
       },
       "backToWork": "Back to Work"
@@ -315,7 +317,7 @@
   },
   "techStack": {
     "title": "Tech Stack",
-    "description": "The tools I use across the stack, grouped by the capabilities they power.",
+    "description": "Tools I use, grouped by what they are for.",
     "groups": [
       {
         "title": "Frontend",
@@ -334,6 +336,7 @@
           "APIs",
           "Supabase",
           "PostgreSQL",
+          "SQLite",
           "IndexedDB"
         ]
       },
@@ -344,8 +347,18 @@
           "Vercel AI SDK",
           "Together AI",
           "AI Agents",
-          "Multimodal",
-          "Orchestration"
+          "MCP",
+          "Multimodal"
+        ]
+      },
+      {
+        "title": "Desktop & Systems",
+        "items": [
+          "Rust",
+          "Go",
+          "Tauri v2",
+          "ScreenCaptureKit",
+          "FFmpeg"
         ]
       },
       {
@@ -369,49 +382,49 @@
     ]
   },
   "github": {
-    "title": "Open Source & Code",
-    "description": "A curated look at the code I build and share on GitHub.",
-    "viewProfile": "View GitHub Profile",
+    "title": "Open Source",
+    "description": "Code I build and share on GitHub.",
+    "viewProfile": "View GitHub profile",
     "repos": [
       {
-        "name": "AI Construction & Takeoff",
-        "description": "Multimodal blueprint analysis, AI-assisted takeoff, and agent orchestration.",
+        "name": "USBMode",
+        "description": "Share an Android phone's internet and VPN over USB, and transfer files across macOS, Linux, and Windows.",
         "topics": [
-          "AI",
-          "Next.js",
-          "Agents"
+          "Go",
+          "Tauri",
+          "Networking"
         ],
-        "url": "https://github.com/criptichood"
+        "url": "https://github.com/criptichood/usbmode"
       },
       {
-        "name": "ScribSyntax",
-        "description": "AI-powered studio for audiovisual narratives.",
+        "name": "LazyScreenRecorder",
+        "description": "Screenshot annotation studio and screen recorder with dual 16:9 and 9:16 export.",
         "topics": [
-          "AI",
+          "Rust",
+          "Tauri",
+          "Desktop"
+        ],
+        "url": "https://github.com/criptichood/lazyscreenrecorder"
+      },
+      {
+        "name": "Ingall Firewall",
+        "description": "A cross-platform firewall with a Rust policy daemon and desktop UI. In progress.",
+        "topics": [
+          "Rust",
+          "Security",
+          "Systems"
+        ],
+        "url": "https://github.com/criptichood/ingall"
+      },
+      {
+        "name": "Portfolio",
+        "description": "This site: Next.js, TypeScript, Tailwind CSS, and a Gemini-powered assistant.",
+        "topics": [
+          "Next.js",
           "TypeScript",
-          "Media"
+          "AI"
         ],
-        "url": "https://github.com/criptichood"
-      },
-      {
-        "name": "Portfolio Platform",
-        "description": "This multilingual, AI-chatbot-powered portfolio itself.",
-        "topics": [
-          "Next.js",
-          "i18n",
-          "Gemini"
-        ],
-        "url": "https://github.com/criptichood"
-      },
-      {
-        "name": "Blockchain Research",
-        "description": "Notes and research on TON, Web3, and smart contracts.",
-        "topics": [
-          "Web3",
-          "TON",
-          "Research"
-        ],
-        "url": "https://github.com/criptichood"
+        "url": "https://github.com/criptichood/portfolio"
       }
     ]
   },
@@ -421,42 +434,42 @@
     "items": [
       {
         "question": "What kind of projects do you build?",
-        "answer": "Full-stack software systems. Everything from complex web applications and AI-powered workflows to secure backend infrastructure and blockchain apps. I take a product idea, architect it, build it, integrate AI and data, deploy it, and keep security in mind the whole way through."
+        "answer": "Full-stack web apps, AI tools and agents, and desktop utilities. Recent work includes a construction takeoff and management platform, an AI workspace with an MCP server, and open-source tools for USB tethering, screen recording, and firewalls."
       },
       {
-        "question": "Are you a cybersecurity engineer?",
-        "answer": "My primary focus is full-stack software engineering. Security is built into how I work, not bolted on at the end. Authentication, authorization, security headers, access control, and secure design are all part of the architecture."
+        "question": "How do you approach security?",
+        "answer": "Security is part of the architecture, not a separate step. I use role-based access, Row-Level Security, authentication, and clear data boundaries by default."
       },
       {
         "question": "How do you use AI in your work?",
-        "answer": "AI is part of the product, not just a wrapper. AI agents, multimodal document processing, LLM integrations, and orchestration are built into the systems I ship, rather than using AI tools purely to make websites."
+        "answer": "I build AI into products where it helps: multimodal document processing, LLM integrations, agents, and MCP tools. I also use AI coding tools during development, with review and testing before anything ships."
       },
       {
         "question": "Can you work on a product from idea to launch?",
-        "answer": "Yes. Product engineering is one of my core strengths. I can take an idea from concept through architecture, implementation, and deployment."
+        "answer": "Yes. I can take a product from concept and architecture through implementation and deployment. I work well independently or with a small team."
       }
     ]
   },
   "contact": {
-    "title": "Let's Build Something",
-    "description": "Have a product idea, a complex build, or a system that needs engineering? Let's talk.",
+    "title": "Get in Touch",
+    "description": "Have a project, a role, or a problem that needs engineering? Send a note.",
     "form": {
       "name": {
         "label": "Name",
-        "placeholder": "Your Name"
+        "placeholder": "Your name"
       },
       "email": {
         "label": "Email",
-        "placeholder": "your.email@example.com"
+        "placeholder": "you@example.com"
       },
       "message": {
         "label": "Message",
-        "placeholder": "Tell me about your project or idea..."
+        "placeholder": "Tell me what you're working on..."
       },
-      "button": "Send Message",
+      "button": "Send message",
       "sending": "Sending",
       "error": "There was a problem sending your message.",
-      "rateLimited": "Too many messages from this connection. Try again in a little while."
+      "rateLimited": "Too many messages from this connection. Try again shortly."
     },
     "details": {
       "title": "Contact Details",
@@ -468,19 +481,19 @@
       "title": "Connect"
     },
     "toast": {
-      "title": "Message Sent!",
-      "description": "Thank you for reaching out. I'll get back to you soon."
+      "title": "Message sent",
+      "description": "Thanks for reaching out. I'll get back to you soon."
     }
   },
   "footer": {
-    "tagline": "I design and build intelligent software systems. Full-stack engineering, AI, and security-minded architecture.",
+    "tagline": "Software engineer building practical AI and web tools, with a focus on security-minded architecture.",
     "quickLinks": "Quick Links",
     "connect": "Connect",
     "rights": "All rights reserved."
   },
   "chatbot": {
     "title": "AI Assistant",
-    "subtitle": "Online - Ready to help",
+    "subtitle": "Online, ready to help",
     "greeting": "Ask me about the work, the stack, or how a product gets built.",
     "thinking": "Working on a reply",
     "placeholder": "Ask about capabilities, projects...",
@@ -500,7 +513,7 @@
     "messages": "Messages",
     "homeGreeting": "Hi there",
     "homeTitle": "How can I help?",
-    "homeBody": "I design and build AI-driven products, solid backends, and interfaces people actually use.",
+    "homeBody": "I build practical AI and web tools for real workflows.",
     "sendCardTitle": "Send a message",
     "sendCardBody": "Ask about the work, the stack, or a product.",
     "questionsLabel": "Common questions",

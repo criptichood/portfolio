@@ -1,87 +1,116 @@
 # Emmanuel Galadima - Portfolio
 
-The source code for the personal portfolio website of **Emmanuel Galadima (Criptic Hood)**, an AI Full-Stack Software Engineer who designs and builds intelligent, production-ready software systems — combining full-stack engineering, AI, and security-minded architecture.
+Source code for [criptichood.com](https://criptichood.com), the personal site of **Emmanuel Galadima**, a software engineer and co-founder of GrowencyAI. The site presents his work across full-stack web, applied AI, and desktop software, with a focus on security-minded architecture.
 
-The entire application was built iteratively with the help of an AI coding partner.
+The site was built iteratively with the help of an AI coding partner.
 
-## Features
+## What is here
 
-- **Modern Tech Stack**: Built with Next.js (App Router), TypeScript, and Tailwind CSS for a fast, modern, and scalable web experience.
-- **Multilingual Support**: The entire site is available in multiple languages (English, Hausa, French, Spanish, Chinese, Arabic) using a dictionary-based i18n setup.
-- **AI-Powered Chatbot**: Features an integrated chatbot built with Google's Gemini model via the Vercel AI SDK. The chatbot is context-aware, answers questions based on the portfolio content, and supports all available languages.
-- **Case Studies**: Deep-dive case-study pages for featured projects, in addition to on-page summaries.
-- **GitHub Showcase**: A curated showcase of open-source repositories.
-- **Responsive Design**: Fully responsive components built with ShadCN UI, ensuring a great user experience on all devices.
-- **Animations**: Subtle and professional animations powered by Framer Motion to enhance user interaction.
-- **Contact Form**: A contact form with Zod validation, IP-based rate limiting, and Supabase persistence.
+- **Home hub (`/`)**: live apps (Idea Board, SiteStories), a roadmap for planned tools and guides, and a short background section.
+- **Portfolio (`/portfolio`)**: hero, about, roles, capabilities, selected work, open-source repos, tech stack, FAQ, and contact form.
+- **Case study (`/work/ai-construction-takeoff`)**: a deeper look at the AI-assisted blueprint takeoff work.
+- **AI assistant**: a chat widget powered by Google Gemini through the Vercel AI SDK. It answers questions using the portfolio content and redirects off-topic questions.
+- **Contact form**: name, email, and message fields with Zod validation, IP-based rate limiting, and Supabase persistence.
+- **Translation**: a language switcher backed by Google Translate. The source content itself lives in English only.
 
-## Tech Stack
+## Tech stack
 
-- **Framework**: [Next.js](https://nextjs.org/)
+- **Framework**: [Next.js](https://nextjs.org/) (App Router, version 16)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **UI Components**: [ShadCN UI](https://ui.shadcn.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **AI/Generative**: [Vercel AI SDK](https://ai-sdk.dev/) with [Google Gemini](https://ai.google.dev/)
-- **Forms**: [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/)
+- **UI components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Animation**: [Motion](https://motion.dev/) (Framer Motion)
+- **AI**: [Vercel AI SDK](https://ai-sdk.dev/) with [Google Gemini](https://ai.google.dev/)
+- **Database**: [Supabase](https://supabase.com/)
+- **Forms**: React Hook Form and Zod
+- **Deployment**: Cloudflare Workers via OpenNext
 
-## Getting Started
-
-Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+## Getting started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 20.9 or higher recommended, required by Next.js 16)
-- [npm](https://www.npmjs.com/) (or pnpm/yarn)
+- Node.js 20.9 or newer
+- npm
 
 ### Installation
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/criptichood/portfolio.git
-    cd portfolio
-    ```
+1. Clone the repository and move into it:
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
+   ```bash
+   git clone https://github.com/criptichood/portfolio.git
+   cd portfolio
+   ```
 
-3.  **Set up environment variables:**
-    Copy `example.env` to `.env.local` in the root of your project and fill in your credentials (`GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/app/apikey), plus `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from your Supabase project):
-    ```env
-    GEMINI_API_KEY=your_gemini_api_key_here
-    SUPABASE_URL=your_supabase_url_here
-    SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key_here
-    ```
+2. Install dependencies:
 
-4.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npm install
+   ```
 
-5.  **Cloudflare Workers build & local preview:**
-    ```bash
-    npm run cf:build
-    npm run cf:preview
-    ```
+3. Copy `example.env` to `.env.local` and fill in the values:
 
-## Project Structure
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   SUPABASE_URL=your_supabase_url_here
+   SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key_here
+   ```
 
-- `src/app/[lang]`: The main application routes, structured for internationalization.
-- `src/app/[lang]/work/[slug]`: The deep-dive case-study routes for featured projects.
-- `src/components`: Contains all the reusable React components, categorized into `common`, `sections`, `ui`, etc.
-- `src/ai/flows`: Holds the AI flows that power the AI features like the chatbot and contact form submission.
-- `src/lib`: Includes utility functions, data constants, schemas, and internationalization dictionaries.
-- `src/lib/dictionaries`: JSON files for each supported language.
+   `GEMINI_API_KEY` comes from [Google AI Studio](https://aistudio.google.com/app/apikey). The two Supabase values come from your Supabase project settings. Without them, the contact form and chatbot show their unavailable states.
 
-## Branching Workflow
+4. Start the dev server:
 
-All development work happens on the `dev` branch. The `main` branch is treated as the stable release branch and is not committed to directly from local development.
+   ```bash
+   npm run dev
+   ```
 
-## Customization
+   Open [http://localhost:3000](http://localhost:3000).
 
-- **Content**: To change the text content (like project descriptions, capabilities, case studies, etc.), edit the JSON files in `src/lib/dictionaries`.
-- **Styling**: To change the theme (colors, fonts), edit the CSS variables and `@theme` configuration in `src/app/globals.css`.
-- **Social Links & Navigation**: Update the `NAV_LINKS` and `SOCIAL_LINKS` arrays in `src/lib/data.ts`.
+### Checks and builds
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+Cloudflare Workers build and preview:
+
+```bash
+npm run cf:build
+npm run cf:preview
+```
+
+## Project structure
+
+- `src/app/page.tsx`: home hub.
+- `src/app/portfolio/page.tsx`: portfolio page.
+- `src/app/work/[slug]/page.tsx`: case-study page.
+- `src/components/sections/`: page sections, including the hub components (`hub-*.tsx`).
+- `src/lib/dictionaries/en.json`: most of the site copy.
+- `src/lib/apps.ts`: home hub destinations and their status.
+- `src/lib/data.ts`: navigation and social links.
+- `src/lib/site.ts`: site URL, SEO keywords, and Open Graph constants.
+- `src/ai/flows/`: chatbot and contact server flows.
+- `supabase/migrations/`: database migrations for contact submissions.
+- `docs/`: project notes. Some files there are historical; see `docs/portfolio-copy-brief.md`.
+
+## Editing content and copy
+
+All user-facing copy must follow `WRITING_GUIDE.md`. It covers identity, tone, banned words, factual limits, and the file map. Read it before changing text, metadata, or the chatbot prompt.
+
+- Portfolio copy, FAQ, project cards, case study, and footer: `src/lib/dictionaries/en.json`.
+- Home hub cards: `src/lib/apps.ts`.
+- Home hub hero and background copy: `src/components/sections/hub-hero.tsx` and `src/components/sections/hub-proof.tsx`.
+- Metadata, JSON-LD, and social links: `src/app/layout.tsx`, `src/lib/site.ts`, `src/lib/data.ts`.
+- Chatbot prompt: `src/ai/flows/chatbot-flow.ts`.
+- Styling and theme tokens: `src/app/globals.css`.
+
+## Branching workflow
+
+Development happens on the `dev` branch. `main` is treated as the stable release branch. See `docs/portfolio-copy-brief.md` for the current handoff and pending work.
+
+## Security notes
+
+- Never commit `.env.local` or any file with live keys. Only `example.env` belongs in git. See `.cursor/rules/env-local.mdc`.
+- An older `.env` file was committed in September 2025 and removed in November 2026. The Gemini key from that commit must be revoked and rotated in Google AI Studio because it remains in git history. See `docs/portfolio-copy-brief.md`.

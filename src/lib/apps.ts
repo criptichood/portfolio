@@ -7,7 +7,7 @@ const rawHubDestinations: HubDestination[] = [
     indexLabel: "01",
     name: "Idea Board",
     description:
-      "Pin steps, wire arrows, and leave notes on a visual corkboard. Hand your agent a token so it reads the procedure or pins the next step.",
+      "Pin steps, connect them with arrows, and leave notes on a visual corkboard. Give an AI agent a token so it can read the board or pin the next step.",
     domain: "ideas.criptichood.com",
     url: "https://ideas.criptichood.com",
     status: "live",
@@ -64,7 +64,7 @@ const rawHubDestinations: HubDestination[] = [
     indexLabel: "03",
     name: "Tools",
     description:
-      "Simple free utilities for everyday work — not deployed yet, with PDF and document tools planned next.",
+      "Simple free utilities for everyday work. Not deployed yet, with PDF and document tools planned first.",
     status: "coming-soon",
     category: "byok-tool",
     accessLabel: "Planned",
@@ -75,7 +75,7 @@ const rawHubDestinations: HubDestination[] = [
     indexLabel: "04",
     name: "Learn",
     description:
-      "Practical guides on AI security, responsible usage, and avoiding lock-in — not deployed yet.",
+      "Practical guides on AI security, responsible use, and avoiding lock-in. Not deployed yet.",
     status: "coming-soon",
     category: "learn",
     accessLabel: "Planned",

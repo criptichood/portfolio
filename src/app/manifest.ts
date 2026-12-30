@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: BRAND_NAME,
     short_name: BRAND_NAME,
-    description: "Build AI tools that do the work.",
+    description: "Practical AI and web tools for everyday work.",
     start_url: "/",
     display: "standalone",
     background_color: "#131516",

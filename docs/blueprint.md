@@ -1,4 +1,6 @@
-# **App Name**: Criptic Digital
+# App Name: Criptic Digital
+
+> **Status: early project blueprint.** Some product and design notes here are outdated. Current setup and copy rules live in `README.md` and `WRITING_GUIDE.md`.
 
 ## Core Features:
 

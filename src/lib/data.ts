@@ -35,7 +35,7 @@ export const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/emmanuel-galadima/",
+    url: "https://www.linkedin.com/in/emmanuel-g-3b7483bb/",
     Icon: LinkedinIcon,
   },
   {
